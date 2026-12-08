@@ -39,7 +39,7 @@ export const en = {
   heavySub: 'Only tick what you also use when you are not plugged in. On shore power these do not run on your battery.',
   yes: 'Yes',
   no: 'No',
-  adjust: 'Adjust',
+  adjust: 'I know my exact use',
   done: 'Done',
   reset: 'Reset to average',
   power: 'Power',

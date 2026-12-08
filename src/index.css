@@ -119,10 +119,10 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .offq .seg { gap: 8px; }
 .offq .seg button { min-height: 42px; padding: 4px 18px; font-size: 16px; }
 .link {
-  background: none; border: 0; color: var(--ink); font-weight: 400; text-align: left; font-size: 16px;
-  padding: 8px 18px 16px; min-height: 40px; text-decoration: underline; text-decoration-color: var(--orange);
-  text-underline-offset: 5px; text-decoration-thickness: 1px;
+  background: none; border: 0; color: var(--orange-ink); font-weight: 400; text-align: left; font-size: 16px;
+  padding: 8px 18px 16px; min-height: 40px;
 }
+.link:hover { color: #fff; }
 .adjust { border-top: 1px solid var(--line); padding: 14px 18px 4px; display: grid; gap: 12px; }
 .adjrow { display: flex; justify-content: space-between; }
 .adjrow .link { padding: 6px 0 12px; }
