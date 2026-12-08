@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useMemo, useRef, useState, type FormEvent } from 'react'
 import { en as t } from './i18n/en'
 import { Icon } from './components/Icons'
 import logo from './assets/logo-white.png'
@@ -21,14 +21,23 @@ function H2({ text }: { text: string }) {
   return <h2 className="h2">{parts.map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p))}</h2>
 }
 
-function Segmented<T extends string>({ value, options, onChange, label }: {
-  value: T; options: [T, string][]; onChange: (v: T) => void; label: string
+// Two taps on the same option within a short time count as "choose and continue".
+// Built on click timing so it works with a mouse and on a tablet alike.
+let lastTap: { key: string; t: number } | null = null
+function doubleTap(key: string, action?: () => void) {
+  const now = Date.now()
+  if (action && lastTap && lastTap.key === key && now - lastTap.t < 450) { lastTap = null; action() }
+  else lastTap = { key, t: now }
+}
+
+function Segmented<T extends string>({ value, options, onChange, label, onDouble }: {
+  value: T; options: [T, string][]; onChange: (v: T) => void; label: string; onDouble?: () => void
 }) {
   return (
     <div className="seg" role="radiogroup" aria-label={label}>
       {options.map(([k, l]) => (
         <button key={k} type="button" role="radio" aria-checked={value === k}
-          className={value === k ? 'on' : ''} onClick={() => onChange(k)}>{l}</button>
+          className={value === k ? 'on' : ''} onClick={() => { onChange(k); doubleTap(label + k, onDouble) }}>{l}</button>
       ))}
     </div>
   )
@@ -87,7 +96,7 @@ export default function App() {
             <div className="cards three">
               {(Object.keys(t.vehicles) as Vehicle[]).map(k => (
                 <button key={k} type="button" className={'card' + (inp.vehicle === k ? ' on' : '')}
-                  aria-pressed={inp.vehicle === k} onClick={() => set({ vehicle: k })}>
+                  aria-pressed={inp.vehicle === k} onClick={() => { set({ vehicle: k }); doubleTap('v' + k, () => go(1)) }}>
                   <Icon name={k} size={60} />
                   <strong>{t.vehicles[k][0]}</strong>
                   <span>{t.vehicles[k][1]}</span>
@@ -104,7 +113,7 @@ export default function App() {
             <div className="cards three">
               {(Object.keys(t.styles) as TravelStyle[]).map(k => (
                 <button key={k} type="button" className={'card' + (inp.style === k ? ' on' : '')}
-                  aria-pressed={inp.style === k} onClick={() => set({ style: k })}>
+                  aria-pressed={inp.style === k} onClick={() => { set({ style: k }); doubleTap('s' + k, () => go(2)) }}>
                   <Icon name={k} size={56} />
                   <strong>{t.styles[k][0]}</strong>
                   <span>{t.styles[k][1]}</span>
@@ -113,7 +122,7 @@ export default function App() {
             </div>
             <H2 text={t.seasonTitle} />
             <Segmented<Season> label={t.seasonTitle.replace(/\*/g, '')} value={inp.season}
-              options={Object.entries(t.seasons) as [Season, string][]} onChange={v => set({ season: v })} />
+              options={Object.entries(t.seasons) as [Season, string][]} onChange={v => set({ season: v })} onDouble={() => go(2)} />
           </section>
         )}
 
@@ -177,7 +186,7 @@ export default function App() {
               options={Object.entries(t.solars) as [SolarChoice, string][]} onChange={v => set({ solar: v })} />
             <h3 className="q">{t.driveTitle}</h3>
             <Segmented<Driving> label={t.driveTitle} value={inp.driving}
-              options={Object.entries(t.drives) as [Driving, string][]} onChange={v => set({ driving: v })} />
+              options={Object.entries(t.drives) as [Driving, string][]} onChange={v => set({ driving: v })} onDouble={() => go(4)} />
             <p className="hint below">{t.driveHint}</p>
           </section>
         )}
