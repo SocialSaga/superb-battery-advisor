@@ -65,21 +65,21 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="top">
+      <header className="top wrap">
         <img src={logo} alt="Super B" className="logo" />
         <span className="appname">{t.appName}</span>
       </header>
 
-      <nav className="progress" aria-label="Steps">
+      <div className="wrap"><nav className="progress" aria-label="Steps">
         {t.steps.map((s, i) => (
           <button key={s} type="button" disabled={i > seen} aria-current={i === step ? 'step' : undefined}
             className={i === step ? 'cur' : i <= seen ? 'done' : ''} onClick={() => go(i)}>
-            <span className="bar" /><span className="lbl">{s}</span>
+            <span className="n">{String(i + 1).padStart(2, '0')}</span><span className="lbl">{s}</span>
           </button>
         ))}
-      </nav>
+      </nav></div>
 
-      <main className="main">
+      <main className="main wrap">
         {step === 0 && (
           <section className="step">
             <Title text={t.vehicleTitle} />
@@ -88,7 +88,7 @@ export default function App() {
               {(Object.keys(t.vehicles) as Vehicle[]).map(k => (
                 <button key={k} type="button" className={'card' + (inp.vehicle === k ? ' on' : '')}
                   aria-pressed={inp.vehicle === k} onClick={() => set({ vehicle: k })}>
-                  <Icon name={k} size={64} />
+                  <Icon name={k} size={60} />
                   <strong>{t.vehicles[k][0]}</strong>
                   <span>{t.vehicles[k][1]}</span>
                 </button>
@@ -191,12 +191,12 @@ export default function App() {
         {step === 4 && <ResultView res={res} inp={inp} set={set} />}
       </main>
 
-      <footer className="navbar">
+      <footer className="navbar"><div className="wrap">
         {step > 0 ? <button type="button" className="btn ghost" onClick={() => go(step - 1)}>{t.back}</button> : <span />}
         {step < 4
           ? <button type="button" className="btn primary" onClick={() => go(step + 1)}>{step === 3 ? t.showAdvice : t.next}</button>
           : <button type="button" className="btn ghost" onClick={() => { setInp(initial); setSeen(0); go(0) }}>{t.startOver}</button>}
-      </footer>
+      </div></footer>
     </div>
   )
 }
@@ -238,15 +238,19 @@ function Adjust({ watts, hours, heavy, custom, onChange, onReset, onDone }: {
 const optName = (o: Option) => (o.count > 1 ? `${o.count}x ` : '') + o.battery.name
 
 function Product({ o, label, sub, primary }: { o: Option; label?: string; sub?: string; primary?: boolean }) {
+  const b = o.battery
+  const family = b.name.split(' ')[0] as 'Epsilon' | 'Sigma'
+  const cap = (o.count > 1 ? `${o.count}x ` : '') + (b.id === 'sduo' ? '460 Ah Duo' : `${b.ah} Ah`)
   return (
     <div className={'product' + (primary ? ' primary' : '')}>
-      <div className="pimg"><img src={o.battery.image} alt={o.battery.name} /></div>
+      <div className="pimg"><img src={b.image} alt={optName(o)} /></div>
       <div className="pbody">
         {label && <span className="plabel">{label}</span>}
-        <strong className="pname">{optName(o)}</strong>
-        <span className="pspec">{o.battery.ah * o.count} Ah · {fmt(o.battery.wh * o.count)} Wh</span>
+        <strong className="pname">{family}</strong>
+        <span className="ptag">{t.taglines[family]}</span>
+        <div className="chips"><span className="chip">{cap}</span><span className="chip">{fmt(b.wh * o.count)} Wh</span></div>
         {sub && <p className="psub">{sub}</p>}
-        <a className={'btn ' + (primary ? 'primary' : 'ghost')} href={o.battery.url} target="_blank" rel="noopener">{t.viewProduct}</a>
+        <a className={'btn ' + (primary ? 'primary' : 'ghost')} href={b.url} target="_blank" rel="noopener">{t.viewProduct}</a>
       </div>
     </div>
   )
@@ -301,7 +305,7 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
       </div>
 
       <div className="cols">
-        <div className="panel">
+        <div className="block">
           <H2 text={t.weighsTitle} />
           {top.map(l => (
             <div key={l.id} className="barrow">
@@ -311,7 +315,7 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
           ))}
         </div>
         {heavyOn.length > 0 && (
-          <div className="panel">
+          <div className="block">
             <H2 text={t.whatIfTitle} />
             <p className="hint">{t.whatIfSub}</p>
             {heavyOn.map(a => (
@@ -328,7 +332,7 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
 
       <p className="disclaimer">{t.disclaimer}</p>
 
-      <div className="panel contact">
+      <div className="contact">
         <H2 text={t.contactTitle} />
         <p className="hint">{t.contactSub}</p>
         {sent ? <p className="sent">{t.sent}</p> : (

@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 // Line icons, 48x48 grid, stroke follows currentColor.
-const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
 const paths: Record<string, ReactElement> = {
   van: (<g {...P}><path d="M6 33V17a3 3 0 0 1 3-3h20l9 8h3a2 2 0 0 1 2 2v9h-4" /><path d="M6 33h5m9 0h12" /><circle cx="15.5" cy="34" r="4" /><circle cx="36.5" cy="34" r="4" /><path d="M29 14v8h9M11 19h12v5H11z" /></g>),
