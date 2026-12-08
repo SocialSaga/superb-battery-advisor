@@ -1,16 +1,17 @@
 import { describe, it, expect } from 'vitest'
 import { calculate, type Inputs } from './calc'
-import type { ApplianceId } from '../data/config'
+import { APPLIANCES, type ApplianceId } from '../data/config'
 
 // Test profiles from the sheet ("Test profiles" tab)
 const kit: ApplianceId[] = ['lights', 'pump', 'phones', 'tv']
 function p(o: Partial<Inputs> & { extra?: ApplianceId[]; off?: ApplianceId[]; wp?: number }): Inputs {
-  const off: Inputs['offgrid'] = {}
-  for (const id of o.off ?? []) off[id] = true
+  // A heavy appliance only counts when it is used off the hookup; in the tool that means: ticked
+  const heavy = (id: ApplianceId) => APPLIANCES.find(a => a.id === id)!.group === 'heavy'
+  const extra = (o.extra ?? []).filter(id => !heavy(id) || (o.off ?? []).includes(id))
   return {
     vehicle: o.vehicle ?? 'motorhome', style: o.style ?? 'campsite', season: o.season ?? 'summer',
     fridge: 'compressor', heating: o.heating ?? 'gas',
-    selected: [...kit, ...(o.extra ?? [])], offgrid: off, overrides: {},
+    selected: [...kit, ...extra], overrides: {},
     solar: 'none', solarWpExact: o.wp ?? 0, driving: o.driving ?? 'rarely',
   }
 }

@@ -37,7 +37,7 @@ function Segmented<T extends string>({ value, options, onChange, label }: {
 const initial: Inputs = {
   vehicle: 'motorhome', style: 'mix', season: 'summer', fridge: 'compressor', heating: 'gas',
   selected: APPLIANCES.filter(a => a.defaultOn).map(a => a.id),
-  offgrid: {}, overrides: {}, solar: 'none', driving: 'some',
+  overrides: {}, solar: 'none', driving: 'some',
 }
 
 export default function App() {
@@ -154,14 +154,6 @@ export default function App() {
                           <strong>{t.appliances[a.id]}</strong>
                           <span className="meta">{use.hours > 0 ? `${fmt(use.watts)} W · ${use.hours} h ${t.perDay}` : t.notInSeason}{custom ? ' *' : ''}</span>
                         </button>
-                        {on && group === 'heavy' && (
-                          <div className="offq">
-                            <span>{t.alsoOffgrid}</span>
-                            <Segmented<'y' | 'n'> label={t.alsoOffgrid} value={inp.offgrid[a.id] ? 'y' : 'n'}
-                              options={[['n', t.no], ['y', t.yes]]}
-                              onChange={v => set({ offgrid: { ...inp.offgrid, [a.id]: v === 'y' } })} />
-                          </div>
-                        )}
                         {on && (editing === a.id
                           ? <Adjust watts={use.watts} hours={use.hours} heavy={group === 'heavy'}
                               onChange={o => setOverride(a.id, o)} onReset={() => setOverride(a.id, null)}
@@ -261,7 +253,7 @@ function Product({ o, label, sub, primary }: { o: Option; label?: string; sub?: 
 function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp: Inputs; set: (p: Partial<Inputs>) => void }) {
   const [sent, setSent] = useState(false)
   const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined
-  const heavyOn = APPLIANCES.filter(a => a.group === 'heavy' && inp.selected.includes(a.id))
+  const heavy = APPLIANCES.filter(a => a.group === 'heavy')
   const top = res.lines.slice(0, 3)
   const max = top[0]?.wh || 1
   const label = (id: string) => t.lines[id] ?? t.appliances[id] ?? id
@@ -316,15 +308,15 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
             </div>
           ))}
         </div>
-        {heavyOn.length > 0 && (
+        {(
           <div className="block">
             <H2 text={t.whatIfTitle} />
             <p className="hint">{t.whatIfSub}</p>
-            {heavyOn.map(a => (
+            {heavy.map(a => (
               <label key={a.id} className="switch">
-                <span>{t.appliances[a.id]}<small>{t.whatIfLabel}</small></span>
-                <input type="checkbox" checked={!!inp.offgrid[a.id]}
-                  onChange={e => set({ offgrid: { ...inp.offgrid, [a.id]: e.target.checked } })} />
+                <span>{t.appliances[a.id]}</span>
+                <input type="checkbox" checked={inp.selected.includes(a.id)}
+                  onChange={e => set({ selected: e.target.checked ? [...inp.selected, a.id] : inp.selected.filter(x => x !== a.id) })} />
                 <i aria-hidden="true" />
               </label>
             ))}

@@ -13,7 +13,6 @@ export interface Inputs {
   fridge: Fridge
   heating: Heating
   selected: ApplianceId[]
-  offgrid: Partial<Record<ApplianceId, boolean>> // heavy appliances: also used off the hookup?
   overrides: Partial<Record<ApplianceId, Override>>
   solar: SolarChoice
   solarWpExact?: number // set when the user knows the exact Wp
@@ -60,7 +59,6 @@ export function calculate(inputs: Inputs): Result {
   let peakW = 0
   for (const a of APPLIANCES) {
     if (!inputs.selected.includes(a.id)) continue
-    if (a.group === 'heavy' && !inputs.offgrid[a.id]) continue // runs on shore power only
     const { watts, hours } = applianceUse(a.id, inputs)
     let wh = watts * hours
     if (a.ac) {
