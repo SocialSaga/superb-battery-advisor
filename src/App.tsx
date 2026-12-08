@@ -124,14 +124,16 @@ export default function App() {
 
             <div className="pair">
               <div>
-                <h3 className="h3">{t.fridge}</h3>
+                <h3 className="q">{t.fridge}</h3>
                 <Segmented<Fridge> label={t.fridge} value={inp.fridge}
                   options={Object.entries(t.fridges) as [Fridge, string][]} onChange={v => set({ fridge: v })} />
+                <p className="hint below">{t.fridgeHint}</p>
               </div>
               <div>
-                <h3 className="h3">{t.heating}</h3>
+                <h3 className="q">{t.heating}</h3>
                 <Segmented<Heating> label={t.heating} value={inp.heating}
                   options={Object.entries(t.heatings) as [Heating, string][]} onChange={v => set({ heating: v })} />
+                <p className="hint below">{t.heatingHint}</p>
               </div>
             </div>
 
@@ -178,13 +180,13 @@ export default function App() {
           <section className="step">
             <Title text={t.chargeTitle} />
             <p className="sub">{t.chargeSub}</p>
-            <h3 className="h3">{t.solarTitle}</h3>
+            <h3 className="q">{t.solarTitle}</h3>
             <Segmented<SolarChoice> label={t.solarTitle} value={inp.solar}
               options={Object.entries(t.solars) as [SolarChoice, string][]} onChange={v => set({ solar: v })} />
-            <h3 className="h3">{t.driveTitle}</h3>
+            <h3 className="q">{t.driveTitle}</h3>
             <Segmented<Driving> label={t.driveTitle} value={inp.driving}
               options={Object.entries(t.drives) as [Driving, string][]} onChange={v => set({ driving: v })} />
-            <p className="hint">{t.driveHint}</p>
+            <p className="hint below">{t.driveHint}</p>
           </section>
         )}
 

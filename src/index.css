@@ -67,6 +67,9 @@ button { cursor: pointer; }
 .sub { color: var(--muted); font-weight: 300; font-size: 21px; line-height: 1.4; margin: 0 0 40px; max-width: 56ch; }
 .h2 { font-weight: 300; text-transform: uppercase; font-size: 30px; line-height: 1.05; letter-spacing: .01em; margin: 56px 0 18px; }
 .h3 { font-weight: 500; font-size: 15px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 44px 0 14px; }
+.q { font-weight: 400; font-size: 24px; line-height: 1.2; margin: 44px 0 16px; }
+.pair .q { margin-top: 0; }
+.hint.below { margin: 12px 0 0; font-size: 17px; max-width: 46ch; }
 .hint { color: var(--muted); font-weight: 300; margin: -2px 0 16px; }
 .hint.small { font-size: 16px; margin-top: 12px; }
 
@@ -219,7 +222,7 @@ button { cursor: pointer; }
   .card strong { flex: 1; font-size: 23px; }
   .card span { flex-basis: 100%; }
   .pair { grid-template-columns: 1fr; }
-  .pair > div + div .h3 { margin-top: 32px; }
+  .pair > div + div .q { margin-top: 36px; }
   .progress .lbl { display: none; }
   .progress button { justify-content: flex-start; }
   .fields { grid-template-columns: 1fr; }
