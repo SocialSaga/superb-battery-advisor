@@ -12,13 +12,20 @@ const fmt = (n: number) => Math.round(n).toLocaleString('en-GB')
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]))
 
 // "*part*" in a title is shown in orange
+// Punctuation right after the orange part (like the closing "?") goes orange too
+function marked(text: string) {
+  const parts = text.split('*')
+  for (let i = 1; i < parts.length - 1; i += 2) {
+    const m = parts[i + 1].match(/^[?!.,:]+/)
+    if (m) { parts[i] += m[0]; parts[i + 1] = parts[i + 1].slice(m[0].length) }
+  }
+  return parts.map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p))
+}
 function Title({ text, v = {} }: { text: string; v?: Record<string, string | number> }) {
-  const parts = fill(text, v).split('*')
-  return <h1 className="title">{parts.map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p))}</h1>
+  return <h1 className="title">{marked(fill(text, v))}</h1>
 }
 function H2({ text }: { text: string }) {
-  const parts = text.split('*')
-  return <h2 className="h2">{parts.map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p))}</h2>
+  return <h2 className="h2">{marked(text)}</h2>
 }
 
 // Two taps on the same option within a short time count as "choose and continue".
