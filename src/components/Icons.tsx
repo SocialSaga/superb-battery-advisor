@@ -3,6 +3,18 @@ import type { ReactElement } from 'react'
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
 const paths: Record<string, ReactElement> = {
+  s_none: (<g {...P}><path d="M13 13h26l-4 23H9z M11 24.5h26 M26 13l-4 23" /><path d="M6 42L42 6" /></g>),
+  s_small: (<g {...P}><path d="M13 13h26l-4 23H9z M11 24.5h26 M26 13l-4 23" /></g>),
+  s_medium: (<g {...P}><path d="M6 12h17l-3 24H3z M4.5 24h17 M28 12h17l-3 24H25z M26.5 24h17" /></g>),
+  s_large: (<g {...P}><path d="M4.5 12h11.5l-2.5 24H2z M3.2 24h11.5 M19.5 12h11.5l-2.5 24H17z M18.2 24h11.5 M34.5 12h11.5l-2.5 24H32z M33.2 24h11.5" /></g>),
+  s_unknown: (<g {...P}><circle cx="24" cy="24" r="15" /><path d="M19.5 19.5a4.5 4.5 0 1 1 6.3 4.1c-1.2.6-1.8 1.4-1.8 2.9v1M24 32.5v.5" /></g>),
+  d_most: (<g {...P}><rect x="8" y="10" width="32" height="30" rx="2" /><path d="M8 18h32M16 6v8M32 6v8" /><circle cx="16" cy="26" r="2" fill="currentColor" /><circle cx="24" cy="26" r="2" fill="currentColor" /><circle cx="32" cy="26" r="2" fill="currentColor" /><circle cx="16" cy="33" r="2" fill="currentColor" /><circle cx="24" cy="33" r="2" fill="currentColor" /></g>),
+  d_some: (<g {...P}><rect x="8" y="10" width="32" height="30" rx="2" /><path d="M8 18h32M16 6v8M32 6v8" /><circle cx="16" cy="26" r="2" fill="currentColor" /><circle cx="24" cy="26" r="2" fill="currentColor" /><circle cx="32" cy="26" r="2" /><circle cx="16" cy="33" r="2" /><circle cx="24" cy="33" r="2" /></g>),
+  d_rarely: (<g {...P}><rect x="8" y="10" width="32" height="30" rx="2" /><path d="M8 18h32M16 6v8M32 6v8" /><circle cx="16" cy="26" r="2" /><circle cx="24" cy="26" r="2" /><circle cx="32" cy="26" r="2" /><circle cx="16" cy="33" r="2" /><circle cx="24" cy="33" r="2" /></g>),
+  n_none: (<g {...P}><circle cx="24" cy="24" r="15" /><path d="M24 9v3M24 36v3M9 24h3M36 24h3" /></g>),
+  n_few: (<g {...P}><circle cx="24" cy="24" r="15" /><path d="M24 24V9A15 15 0 0 1 39.00 24.00z" fill="currentColor" fillOpacity={0.3} /><path d="M24 9v3M24 36v3M9 24h3M36 24h3" /></g>),
+  n_evenings: (<g {...P}><circle cx="24" cy="24" r="15" /><path d="M24 24V9A15 15 0 1 1 15.18 36.14z" fill="currentColor" fillOpacity={0.3} /><path d="M24 9v3M24 36v3M9 24h3M36 24h3" /></g>),
+  n_allday: (<g {...P}><circle cx="24" cy="24" r="15" /><path d="M24 24V9A15 15 0 1 1 11.86 15.18z" fill="currentColor" fillOpacity={0.3} /><path d="M24 9v3M24 36v3M9 24h3M36 24h3" /></g>),
   f_compressor: (<g {...P}><rect x="13" y="5" width="22" height="38" rx="2" /><path d="M13 18h22M29 10v4M29 22v5" /><path d="M22 29v10M18 31.5l8 5M26 31.5l-8 5" /></g>),
   f_absorption: (<g {...P}><rect x="13" y="5" width="22" height="38" rx="2" /><path d="M13 18h22M29 10v4M29 22v5" /><path d="M22 40c-3 0-4.5-2-4.5-4.5 0-3 3-4 3-8 2 1 4 4 4 6 1-1 1-2 1-3 1.5 1.5 1.5 3.5 1.5 5 0 2.5-2 4.5-5 4.5z" /></g>),
   f_none: (<g {...P}><rect x="13" y="5" width="22" height="38" rx="2" /><path d="M13 18h22M29 10v4M29 22v5" /><path d="M8 44L40 4" /></g>),

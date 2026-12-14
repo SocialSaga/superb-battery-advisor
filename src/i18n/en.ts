@@ -35,7 +35,7 @@ export const en = {
   },
   heating: 'How do you heat?',
   heatNeed: 'How often do you need heating?',
-  heatNeeds: { none: 'Hardly ever', few: 'A few hours a day', evenings: 'Evenings and nights', allday: 'Day and night' },
+  heatNeeds: { none: ['Hardly ever', ''], few: ['A few hours a day', ''], evenings: ['Evenings and nights', ''], allday: ['Day and night', ''] },
   heatings: {
     gas: ['Gas heater', 'Uses a little battery power'],
     diesel: ['Diesel heater', 'Uses a little battery power'],
@@ -77,9 +77,15 @@ export const en = {
   chargeTitle: 'How do you *charge*?',
   chargeSub: 'Solar and driving put energy back, so the battery can be smaller.',
   solarTitle: 'How much solar is on the roof?',
-  solars: { none: 'None', small: 'Up to 200 Wp', medium: '200 to 400 Wp', large: 'More than 400 Wp', unknown: "Don't know" },
+  solars: {
+    none: ['No solar', ''],
+    small: ['Up to 200 Wp', 'About one panel'],
+    medium: ['200 to 400 Wp', 'Two panels'],
+    large: ['Over 400 Wp', 'Three or more'],
+    unknown: ["Don't know", 'Counted as none'],
+  },
   driveTitle: 'How often do you drive?',
-  drives: { most: 'Most days', some: 'A few times a week', rarely: 'Rarely' },
+  drives: { most: ['Most days', ''], some: ['A few times a week', ''], rarely: ['Rarely', ''] },
   driveHint: 'Charging while driving assumes a DC-DC charger, which lithium batteries need.',
 
   resultTitle: 'You need about *{ah} Ah*',

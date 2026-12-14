@@ -103,6 +103,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 
 /* option cards (fridge, heating) */
 .rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.rows.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .row {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; min-height: 0; padding: 22px 20px;
   background: transparent; border: 1px solid var(--line); border-radius: var(--r); transition: border-color .15s, background .15s;
@@ -264,7 +265,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
   .facts { gap: 0 14px; }
   .facts span { font-size: 15px; }
   .facts strong { font-size: 28px; }
-  .tiles, .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles, .rows, .rows.c5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row { padding: 16px; }
   .row strong { font-size: 19px; }
   .row small { font-size: 15px; }

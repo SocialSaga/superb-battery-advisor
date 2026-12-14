@@ -29,13 +29,13 @@ function H2({ text }: { text: string }) {
 }
 
 // Option list with an icon and one line on what it means for the battery
-function Rows<T extends string>({ value, options, onChange, prefix }: {
-  value: T; options: Record<T, string[]>; onChange: (v: T) => void; prefix: string
+function Rows<T extends string>({ value, options, onChange, prefix, cols = 4, onDouble }: {
+  value: T; options: Record<T, string[]>; onChange: (v: T) => void; prefix: string; cols?: number; onDouble?: () => void
 }) {
   return (
-    <div className="rows">
+    <div className={'rows c' + cols}>
       {(Object.entries(options) as [T, string[]][]).map(([k, [name, line]]) => (
-        <button key={k} type="button" className={'row' + (value === k ? ' on' : '')} aria-pressed={value === k} onClick={() => onChange(k)}>
+        <button key={k} type="button" className={'row' + (value === k ? ' on' : '')} aria-pressed={value === k} onClick={() => { onChange(k); doubleTap(prefix + k, onDouble) }}>
           <Icon name={prefix + k} size={52} />
           <strong>{name}</strong>
           {line && <small>{line}</small>}
@@ -156,8 +156,7 @@ export default function App() {
             <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set(v === 'gas' || v === 'diesel' ? { heating: v } : { heating: v, heatNeed: 'few' })} />
             {(inp.heating === 'gas' || inp.heating === 'diesel') && <>
               <h3 className="q">{t.heatNeed}</h3>
-              <Segmented<HeatNeed> label={t.heatNeed} value={inp.heatNeed}
-                options={Object.entries(t.heatNeeds) as [HeatNeed, string][]} onChange={v => set({ heatNeed: v })} onDouble={() => go(3)} />
+              <Rows<HeatNeed> value={inp.heatNeed} prefix="n_" options={t.heatNeeds} onChange={v => set({ heatNeed: v })} onDouble={() => go(3)} />
             </>}
           </section>
         )}
@@ -225,11 +224,9 @@ export default function App() {
             <Title text={t.chargeTitle} />
             <p className="sub">{t.chargeSub}</p>
             <h3 className="q">{t.solarTitle}</h3>
-            <Segmented<SolarChoice> label={t.solarTitle} value={inp.solar}
-              options={Object.entries(t.solars) as [SolarChoice, string][]} onChange={v => set({ solar: v })} />
+            <Rows<SolarChoice> value={inp.solar} prefix="s_" cols={5} options={t.solars} onChange={v => set({ solar: v })} />
             <h3 className="q">{t.driveTitle}</h3>
-            <Segmented<Driving> label={t.driveTitle} value={inp.driving}
-              options={Object.entries(t.drives) as [Driving, string][]} onChange={v => set({ driving: v })} onDouble={() => go(6)} />
+            <Rows<Driving> value={inp.driving} prefix="d_" options={t.drives} onChange={v => set({ driving: v })} onDouble={() => go(6)} />
             <p className="hint below">{t.driveHint}</p>
           </section>
         )}
