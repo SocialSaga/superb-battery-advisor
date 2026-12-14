@@ -36,8 +36,9 @@ function Rows<T extends string>({ value, options, onChange, prefix }: {
     <div className="rows">
       {(Object.entries(options) as [T, string[]][]).map(([k, [name, line]]) => (
         <button key={k} type="button" className={'row' + (value === k ? ' on' : '')} aria-pressed={value === k} onClick={() => onChange(k)}>
-          <Icon name={prefix + k} size={36} />
-          <span><strong>{name}</strong>{line && <small>{line}</small>}</span>
+          <Icon name={prefix + k} size={52} />
+          <strong>{name}</strong>
+          {line && <small>{line}</small>}
         </button>
       ))}
     </div>
@@ -152,16 +153,10 @@ export default function App() {
         {step === 2 && (
           <section className="step">
             <Title text={t.alwaysTitle} />
-            <div className="pair">
-              <div>
-                <h3 className="q">{t.fridge}</h3>
-                <Rows<Fridge> value={inp.fridge} prefix="f_" options={t.fridges} onChange={v => set({ fridge: v })} />
-              </div>
-              <div>
-                <h3 className="q">{t.heating}</h3>
-                <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set({ heating: v })} />
-              </div>
-            </div>
+            <h3 className="q first">{t.fridge}</h3>
+            <Rows<Fridge> value={inp.fridge} prefix="f_" options={t.fridges} onChange={v => set({ fridge: v })} />
+            <h3 className="q">{t.heating}</h3>
+            <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set({ heating: v })} />
           </section>
         )}
 

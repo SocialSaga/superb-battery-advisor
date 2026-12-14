@@ -31,14 +31,14 @@ export const en = {
   heavyTitle: 'Anything on *230 V*?',
   fridge: 'What kind of fridge do you have?',
   fridges: {
-    compressor: ['Compressor', 'Runs on your battery, day and night'],
-    absorption: ['Absorption', 'Runs on gas, hardly uses the battery'],
+    compressor: ['Compressor', 'Runs on the battery'],
+    absorption: ['Absorption', 'Runs on gas'],
     none: ['No fridge', ''],
   },
   heating: 'How do you heat?',
   heatings: {
-    gas: ['Gas heater', 'Only the fan runs on the battery'],
-    diesel: ['Diesel heater', 'Only the fan runs on the battery'],
+    gas: ['Gas heater', 'Fan runs on the battery'],
+    diesel: ['Diesel heater', 'Fan runs on the battery'],
     electric: ['Electric', 'Not used off-grid'],
     none: ['No heating', ''],
   },
