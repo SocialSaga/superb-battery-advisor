@@ -28,7 +28,7 @@ export const en = {
   alwaysSub: 'Tick what keeps running day and night, also when you are not using it.',
   fridgeTile: 'Compressor fridge',
   aboutWh: 'About {wh} Wh a day',
-  fridgeHint: 'A fridge that runs on gas (absorption) hardly uses the battery. Leave it off.',
+  fridgeHint: 'Does your fridge run on gas (absorption fridge)? Then you do not need to tick it, as it hardly uses the battery.',
   heatTitle: 'How do you *heat*?',
   dailyTitle: 'What do you use *every day*?',
   heavyTitle: 'Any *extras*?',
