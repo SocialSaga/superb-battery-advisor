@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { calculate, type Inputs } from './calc'
 import { APPLIANCES, type ApplianceId } from '../data/config'
 
-// Test profiles from the sheet ("Test profiles" tab). The tool plans a typical summer travel day;
+// Test profiles from the sheet ("Test profiles" tab). The tool plans an average spring-to-autumn day;
 // heating comes on top through the heating questions.
 const kit: ApplianceId[] = ['lights', 'pump', 'phones', 'tv']
 function p(o: Partial<Inputs> & { extra?: ApplianceId[]; off?: ApplianceId[]; wp?: number }): Inputs {
@@ -17,20 +17,20 @@ function p(o: Partial<Inputs> & { extra?: ApplianceId[]; off?: ApplianceId[]; wp
   }
 }
 const cases: [string, Inputs, string, number][] = [
-  ['weekend campsite', p({}), 'Epsilon 12V100Ah', 77],
-  ['campsite + coffee, heating a few hours', p({ heatNeed: 'few', extra: ['coffee'], off: ['coffee'] }), 'Epsilon 12V100Ah', 99],
-  ['campsite heavy on hookup', p({ extra: ['coffee', 'airfryer', 'airco'] }), 'Epsilon 12V100Ah', 77],
-  ['mix laptop', p({ style: 'mix', extra: ['laptop', 'coffee'], off: ['coffee'], wp: 200, driving: 'some' }), 'Epsilon 12V120Ah', 109],
-  ['mix induction', p({ style: 'mix', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 200, driving: 'some' }), 'Epsilon 12V180Ah', 174],
-  ['mix induction, heating a few hours', p({ style: 'mix', heatNeed: 'few', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 200, driving: 'some' }), 'Sigma 12V230Ah', 191],
-  ['mix airfryer no solar', p({ style: 'mix', extra: ['coffee', 'airfryer'], off: ['coffee', 'airfryer'], driving: 'most' }), 'Sigma 12V230Ah', 189],
-  ['off-grid light', p({ style: 'offgrid', extra: ['fan'], wp: 200 }), 'Epsilon 12V120Ah', 103],
-  ['off-grid worker, heating a few hours', p({ style: 'offgrid', heatNeed: 'few', extra: ['laptop', 'starlink', 'coffee'], off: ['coffee'], wp: 300, driving: 'some' }), 'Epsilon 12V150Ah', 134],
-  ['off-grid diesel, evenings and nights', p({ style: 'offgrid', heatNeed: 'evenings', heating: 'diesel', extra: ['coffee'], off: ['coffee'], wp: 200, driving: 'some' }), 'Epsilon 12V180Ah', 165],
-  ['large off-grid induction', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan'], off: ['coffee', 'induction'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 289],
-  ['large off-grid airco', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan', 'airco'], off: ['coffee', 'induction', 'airco'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 1265],
-  ['large campsite', p({ vehicle: 'large', extra: ['coffee', 'induction'] }), 'Epsilon 12V120Ah', 112],
-  ['large mix, heating a few hours', p({ vehicle: 'large', style: 'mix', heatNeed: 'few', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 300, driving: 'some' }), 'Sigma 12V230Ah', 205],
+  ['weekend campsite', p({}), 'Epsilon 12V100Ah', 59],
+  ['campsite + coffee, heating a few hours', p({ heatNeed: 'few', extra: ['coffee'], off: ['coffee'] }), 'Epsilon 12V100Ah', 81],
+  ['campsite heavy on hookup', p({ extra: ['coffee', 'airfryer', 'airco'] }), 'Epsilon 12V100Ah', 59],
+  ['mix laptop', p({ style: 'mix', extra: ['laptop', 'coffee'], off: ['coffee'], wp: 200, driving: 'some' }), 'Epsilon 12V100Ah', 90],
+  ['mix induction', p({ style: 'mix', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 200, driving: 'some' }), 'Sigma 12V230Ah', 186],
+  ['mix induction, heating a few hours', p({ style: 'mix', heatNeed: 'few', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 200, driving: 'some' }), 'Sigma 12V230Ah', 202],
+  ['mix airfryer no solar', p({ style: 'mix', extra: ['coffee', 'airfryer'], off: ['coffee', 'airfryer'], driving: 'most' }), 'Epsilon 12V180Ah', 152],
+  ['off-grid light', p({ style: 'offgrid', extra: ['fan'], wp: 200 }), 'Epsilon 12V120Ah', 102],
+  ['off-grid worker, heating a few hours', p({ style: 'offgrid', heatNeed: 'few', extra: ['laptop', 'starlink', 'coffee'], off: ['coffee'], wp: 300, driving: 'some' }), 'Epsilon 12V180Ah', 163],
+  ['off-grid diesel, evenings and nights', p({ style: 'offgrid', heatNeed: 'evenings', heating: 'diesel', extra: ['coffee'], off: ['coffee'], wp: 200, driving: 'some' }), 'Sigma 12V230Ah', 182],
+  ['large off-grid induction', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan'], off: ['coffee', 'induction'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 359],
+  ['large off-grid airco', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan', 'airco'], off: ['coffee', 'induction', 'airco'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 1335],
+  ['large campsite', p({ vehicle: 'large', extra: ['coffee', 'induction'] }), 'Epsilon 12V100Ah', 93],
+  ['large mix, heating a few hours', p({ vehicle: 'large', style: 'mix', heatNeed: 'few', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 300, driving: 'some' }), 'Sigma 12V460Ah', 240],
 ]
 describe('test profiles from the sheet', () => {
   for (const [name, inp, battery, ah] of cases) {
@@ -45,6 +45,6 @@ describe('test profiles from the sheet', () => {
   })
   it('close calls match the sheet', () => {
     const cc = cases.map(c => calculate(c[1]).careful?.option.battery.name ?? null)
-    expect(cc).toEqual([null, null, null, null, null, 'Epsilon 12V180Ah', 'Epsilon 12V180Ah', null, null, null, null, null, null, null])
+    expect(cc).toEqual([null, null, null, null, 'Epsilon 12V180Ah', null, null, null, null, 'Epsilon 12V180Ah', null, null, null, 'Sigma 12V230Ah'])
   })
 })
