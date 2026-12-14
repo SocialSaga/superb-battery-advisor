@@ -45,13 +45,16 @@ export function applianceUse(id: ApplianceId, inputs: Inputs) {
   return { watts, hours }
 }
 
+export const fridgeWh = (inputs: Pick<Inputs, 'vehicle'>) =>
+  VEHICLES[inputs.vehicle].fridgeWh[S[ASSUMPTIONS.planningDay.fridge]]
+
 export function calculate(inputs: Inputs): Result {
   const A = ASSUMPTIONS
   const veh = VEHICLES[inputs.vehicle]
   const lines: Line[] = []
 
   lines.push({ id: 'standby', wh: veh.standbyW * 24 })
-  if (inputs.fridge === 'compressor') lines.push({ id: 'fridge', wh: veh.fridgeWh[S[A.planningDay.fridge]] })
+  if (inputs.fridge === 'compressor') lines.push({ id: 'fridge', wh: fridgeWh(inputs) })
   const heatWh = HEATING[inputs.heating].watts * HEAT_HOURS[inputs.heatNeed]
   if (heatWh > 0) lines.push({ id: 'heating', wh: heatWh })
 

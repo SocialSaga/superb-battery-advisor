@@ -25,7 +25,10 @@ export const en = {
   },
 
   alwaysTitle: 'What is *always on*?',
-  alwaysMore: 'Anything else that runs day and night?',
+  alwaysSub: 'Tick what keeps running day and night, also when you are not using it.',
+  fridgeTile: 'Compressor fridge',
+  aboutWh: 'About {wh} Wh a day',
+  fridgeHint: 'A fridge that runs on gas (absorption) hardly uses the battery. Leave it off.',
   heatTitle: 'How do you *heat*?',
   dailyTitle: 'What do you use *every day*?',
   heavyTitle: 'Any *extras*?',

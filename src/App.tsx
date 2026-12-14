@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { en as t } from './i18n/en'
 import { Icon } from './components/Icons'
 import logo from './assets/logo-white.png'
@@ -6,7 +6,7 @@ import {
   APPLIANCES, type ApplianceId, type Driving, type Fridge, type Heating,
   type HeatNeed, type Option, type SolarChoice, type TravelStyle, type Vehicle,
 } from './data/config'
-import { applianceUse, calculate, type Inputs, type Override } from './lib/calc'
+import { applianceUse, calculate, fridgeWh, type Inputs, type Override } from './lib/calc'
 
 const fmt = (n: number) => Math.round(n).toLocaleString('en-GB')
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]))
@@ -96,8 +96,9 @@ export default function App() {
     set({ overrides: next })
   }
 
-  const tiles = (group: 'always' | 'daily' | 'heavy') => (
+  const tiles = (group: 'always' | 'daily' | 'heavy', first?: ReactNode) => (
     <div className="tiles">
+      {first}
       {APPLIANCES.filter(a => a.group === group).map(a => {
         const on = inp.selected.includes(a.id)
         const use = applianceUse(a.id, inp)
@@ -175,10 +176,19 @@ export default function App() {
         {step === 2 && (
           <section className="step">
             <Title text={t.alwaysTitle} />
-            <h3 className="q first">{t.fridge}</h3>
-            <Rows<Fridge> value={inp.fridge} prefix="f_" options={t.fridges} onChange={v => set({ fridge: v })} />
-            <h3 className="q">{t.alwaysMore}</h3>
-            {tiles('always')}
+            <p className="sub">{t.alwaysSub}</p>
+            {tiles('always', (
+              <div className={'tile' + (inp.fridge === 'compressor' ? ' on' : '')}>
+                <button type="button" className="tilebtn" aria-pressed={inp.fridge === 'compressor'}
+                  onClick={() => set({ fridge: inp.fridge === 'compressor' ? 'absorption' : 'compressor' })}>
+                  <span className="tick"><Icon name="check" size={18} /></span>
+                  <Icon name="f_compressor" size={40} />
+                  <strong>{t.fridgeTile}</strong>
+                  <span className="meta">{fill(t.aboutWh, { wh: fmt(fridgeWh(inp)) })}</span>
+                </button>
+              </div>
+            ))}
+            <p className="hint below">{t.fridgeHint}</p>
           </section>
         )}
 
