@@ -53,7 +53,6 @@ export const en = {
   hoursPerDay: 'Hours per day',
   average: 'Average',
   perDay: 'a day',
-  tally: 'From your battery',
   notInSeason: 'Not used in cooler weather',
   appliances: {
     lights: 'Lighting',

@@ -239,7 +239,6 @@ export default function App() {
 
       <footer className="navbar"><div className="wrap">
         {step > 0 ? <button type="button" className="btn ghost" onClick={() => go(step - 1)}>{t.back}</button> : <span />}
-        {step >= 2 && step <= 4 && <div className="tally" aria-live="polite"><span>{t.tally}</span><strong>{fmt(res.dailyWh)} Wh {t.perDay}</strong></div>}
         {step < 6
           ? <button type="button" className="btn primary" onClick={() => go(step + 1)}>{step === 5 ? t.showAdvice : t.next}</button>
           : <button type="button" className="btn ghost" onClick={() => { setInp(initial); setSeen(0); go(0) }}>{t.startOver}</button>}
