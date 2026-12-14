@@ -26,8 +26,9 @@ export const en = {
 
   introTitle: 'Now think of your *off-grid* days',
   introSub: 'The next questions are only about the time you stay off-grid. That is when everything runs on your battery.',
-  introGrid: ['On campsite power', 'Runs on the grid. Leave this out.'],
-  introOff: ['Off-grid', 'Runs on your battery. This is what we count.'],
+  introGrid: ['On campsite power', 'Runs on the grid', 'Not counted'],
+  introOff: ['Off-grid', 'Runs on your battery', 'What we count'],
+  introCta: 'Go to the questions',
   eyebrow: 'Off-grid, without campsite power',
   alwaysTitle: 'What is always on when *off-grid?*',
   alwaysSub: 'Tick what keeps running day and night, also when you are not using it.',

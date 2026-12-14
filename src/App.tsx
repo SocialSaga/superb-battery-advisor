@@ -173,18 +173,26 @@ export default function App() {
 
         {step === 2 && (
           <section className="step">
-            <Title text={t.introTitle} />
-            <p className="sub">{t.introSub}</p>
-            <div className="intro">
-              <div className="introcard">
-                <Icon name="campsite" size={56} />
-                <strong>{t.introGrid[0]}</strong>
-                <span>{t.introGrid[1]}</span>
+            <div className="introbox">
+              <Title text={t.introTitle} />
+              <p className="sub">{t.introSub}</p>
+              <div className="intro">
+                <div className="introcol">
+                  <Icon name="campsite" size={48} />
+                  <strong>{t.introGrid[0]}</strong>
+                  <span>{t.introGrid[1]}</span>
+                  <em>{t.introGrid[2]}</em>
+                </div>
+                <div className="introcol on">
+                  <Icon name="offgrid" size={48} />
+                  <strong>{t.introOff[0]}</strong>
+                  <span>{t.introOff[1]}</span>
+                  <em>{t.introOff[2]}</em>
+                </div>
               </div>
-              <div className="introcard on">
-                <Icon name="offgrid" size={56} />
-                <strong>{t.introOff[0]}</strong>
-                <span>{t.introOff[1]}</span>
+              <div className="introacts">
+                <button type="button" className="btn ghost" onClick={() => go(1)}>{t.back}</button>
+                <button type="button" className="btn primary" onClick={() => go(3)}>{t.introCta}</button>
               </div>
             </div>
           </section>
@@ -262,12 +270,12 @@ export default function App() {
         {step === 8 && <ResultView res={res} inp={inp} set={set} />}
       </main>
 
-      <footer className="navbar"><div className="wrap">
+      {step !== 2 && <footer className="navbar"><div className="wrap">
         {step > 0 ? <button type="button" className="btn ghost" onClick={() => go(step - 1)}>{t.back}</button> : <span />}
         {step < 8
           ? <button type="button" className="btn primary" onClick={() => go(step + 1)}>{step === 7 ? t.showAdvice : t.next}</button>
           : <button type="button" className="btn ghost" onClick={() => { setInp(initial); setSeen(0); go(0) }}>{t.startOver}</button>}
-      </div></footer>
+      </div></footer>}
     </div>
   )
 }
