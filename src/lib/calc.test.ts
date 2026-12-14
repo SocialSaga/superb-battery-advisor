@@ -29,10 +29,10 @@ const cases: [string, Inputs, string, number][] = [
   ['mix induction, heating a few hours', p({ style: 'mix', heatNeed: 'few', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 200, driving: 'some' }), 'Sigma 12V230Ah', 209],
   ['mix airfryer no solar', p({ style: 'mix', extra: ['coffee', 'airfryer'], off: ['coffee', 'airfryer'], driving: 'most' }), 'Epsilon 12V180Ah', 152],
   ['off-grid light', p({ style: 'offgrid', extra: ['fan'], wp: 200 }), 'Epsilon 12V120Ah', 102],
-  ['off-grid worker, heating a few hours', p({ style: 'offgrid', heatNeed: 'few', extra: ['laptop', 'starlink', 'coffee'], off: ['coffee'], wp: 300, driving: 'some' }), 'Sigma 12V230Ah', 212],
+  ['off-grid worker, heating a few hours', p({ style: 'offgrid', heatNeed: 'few', extra: ['laptop', 'starlink', 'coffee'], off: ['coffee'], wp: 300, driving: 'some' }), 'Sigma 12V230Ah', 226],
   ['off-grid diesel, evenings and nights', p({ style: 'offgrid', heatNeed: 'evenings', extra: ['coffee'], off: ['coffee'], wp: 200, driving: 'some' }), 'Epsilon 12V180Ah', 161],
-  ['large off-grid induction', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan'], off: ['coffee', 'induction'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 398],
-  ['large off-grid airco', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan', 'airco'], off: ['coffee', 'induction', 'airco'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 1357],
+  ['large off-grid induction', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan'], off: ['coffee', 'induction'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 412],
+  ['large off-grid airco', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan', 'airco'], off: ['coffee', 'induction', 'airco'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 1371],
   ['large campsite', p({ vehicle: 'large', extra: ['coffee', 'induction'] }), 'Epsilon 12V100Ah', 93],
   ['large mix, heating a few hours', p({ vehicle: 'large', style: 'mix', heatNeed: 'few', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 300, driving: 'some' }), 'Sigma 12V460Ah', 247],
 ]

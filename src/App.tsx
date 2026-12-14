@@ -375,7 +375,7 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
   const top = res.lines.slice(0, 5)
   const max = top[0]?.wh || 1
   const label = (id: string) => t.lines[id] ?? t.appliances[id] ?? id
-  const days = res.days === 1 ? t.day : fill(t.daysN, { n: res.days })
+  const days = res.days === 1 ? t.day : fill(t.daysN, { n: res.days }) + t.inARow
 
   return (
     <section className="step result">
