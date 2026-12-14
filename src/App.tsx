@@ -28,6 +28,9 @@ function H2({ text }: { text: string }) {
   return <h2 className="h2">{marked(text)}</h2>
 }
 
+// Steps shown in the progress bar; usage covers four screens
+const STEP_GROUPS = [[0], [1], [2, 3, 4, 5], [6], [7]]
+
 // Heaters that draw from the battery get the follow-up question how often they run
 const usesBattery = (h: Heating) => h !== 'none'
 
@@ -134,12 +137,17 @@ export default function App() {
       </header>
 
       <div className="wrap"><nav className="progress" aria-label="Steps">
-        {t.steps.map((s, i) => (
-          <button key={s} type="button" disabled={i > seen} aria-current={i === step ? 'step' : undefined}
-            className={i === step ? 'cur' : i <= seen ? 'done' : ''} onClick={() => go(i)}>
-            <span className="n">{String(i + 1).padStart(2, '0')}</span><span className="lbl">{s}</span>
-          </button>
-        ))}
+        {STEP_GROUPS.map((g, gi) => {
+          const cur = g.includes(step)
+          const fill = cur ? (g.indexOf(step) + 1) / g.length : 0
+          return (
+            <button key={gi} type="button" disabled={g[0] > seen} aria-current={cur ? 'step' : undefined}
+              className={cur ? 'cur' : g[0] <= seen ? 'done' : ''} onClick={() => go(g[0])}>
+              <span className="bar" style={{ width: `${fill * 100}%` }} />
+              <span className="n">{String(gi + 1).padStart(2, '0')}</span><span className="lbl">{t.steps[gi]}</span>
+            </button>
+          )
+        })}
       </nav></div>
 
       <main className="main wrap">

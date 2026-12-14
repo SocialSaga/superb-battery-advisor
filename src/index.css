@@ -44,16 +44,17 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .appname { font-weight: 400; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-size: 15px; }
 
 /* progress: numbered steps on one thin line */
-.progress { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 22px; border-top: 1px solid var(--line); }
+.progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 22px; background: linear-gradient(var(--line), var(--line)) top / 100% 1px no-repeat; }
 .progress button {
-  background: none; border: 0; border-top: 2px solid transparent; margin-top: -1px;
-  padding: 12px 0 0; text-align: left; color: var(--muted); font-weight: 400; font-size: 16px;
+  position: relative; background: none; border: 0;
+  padding: 13px 0 0; text-align: left; color: var(--muted); font-weight: 400; font-size: 16px;
   display: flex; gap: 8px; align-items: baseline; white-space: nowrap; overflow: hidden;
 }
 .progress button:disabled { cursor: default; opacity: .45; }
 .progress .n { font-weight: 300; font-variant-numeric: tabular-nums; }
 .progress .done { color: var(--ink); }
-.progress .cur { color: var(--ink); border-top-color: var(--orange); }
+.progress .bar { position: absolute; left: 0; top: 0; height: 2px; background: var(--orange); transition: width .25s; }
+.progress .cur { color: var(--ink); }
 .progress .cur .n { color: var(--orange); }
 
 /* main */

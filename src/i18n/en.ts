@@ -2,7 +2,7 @@
 // In titles, the part between * * is shown in orange.
 export const en = {
   appName: 'Battery advisor',
-  steps: ['Vehicle', 'Travel', 'Always on', 'Heating', 'Every day', 'Extras', 'Charging', 'Advice'],
+  steps: ['Vehicle', 'Travel', 'Usage', 'Charging', 'Advice'],
   back: 'Back',
   next: 'Next',
   showAdvice: 'Show my advice',
