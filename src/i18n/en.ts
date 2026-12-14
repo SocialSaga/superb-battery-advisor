@@ -2,7 +2,7 @@
 // In titles, the part between * * is shown in orange.
 export const en = {
   appName: 'Battery advisor',
-  steps: ['Vehicle', 'Travel', 'On board', 'Charging', 'Advice'],
+  steps: ['Vehicle', 'Travel', 'Always on', 'Every day', '230 V', 'Charging', 'Advice'],
   back: 'Back',
   next: 'Next',
   showAdvice: 'Show my advice',
@@ -26,8 +26,9 @@ export const en = {
   seasonTitle: 'When do you *travel*?',
   seasons: { summer: 'Summer', shoulder: 'Spring to autumn', winter: 'All year, winter too' },
 
-  boardTitle: 'What runs on your *battery*?',
-  alwaysOn: 'Always on',
+  alwaysTitle: 'What runs *day and night*?',
+  dailyTitle: 'What do you use *every day*?',
+  heavyTitle: 'Anything on *230 V*?',
   fridge: 'What kind of fridge do you have?',
   fridges: {
     compressor: ['Compressor', 'Runs on your battery, day and night'],
@@ -41,10 +42,8 @@ export const en = {
     electric: ['Electric', 'Not used off-grid'],
     none: ['No heating', ''],
   },
-  everyday: 'Every day',
   everydaySub: 'The usual ones are already ticked.',
-  heavy: '230 V appliances',
-  heavySub: 'Only tick these if you also use them on the battery, through an inverter.',
+  heavySub: 'Only tick these if you also use them off-grid. They then run on the battery through an inverter.',
   yes: 'Yes',
   no: 'No',
   adjust: 'I know my exact use',

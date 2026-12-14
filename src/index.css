@@ -44,7 +44,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .appname { font-weight: 400; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-size: 15px; }
 
 /* progress: numbered steps on one thin line */
-.progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 22px; border-top: 1px solid var(--line); }
+.progress { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 22px; border-top: 1px solid var(--line); }
 .progress button {
   background: none; border: 0; border-top: 2px solid transparent; margin-top: -1px;
   padding: 12px 0 0; text-align: left; color: var(--muted); font-weight: 400; font-size: 16px;
@@ -117,7 +117,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .group + .group { margin-top: 64px; }
 .group > .q { margin: 0 0 4px; }
 .group > .h3 { margin-top: 0; }
-.step > .title + .group { margin-top: 40px; }
+.step > .title + .group, .step > .title + .pair { margin-top: 40px; }
 
 /* appliance tiles */
 .tiles { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }

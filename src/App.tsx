@@ -151,54 +151,79 @@ export default function App() {
 
         {step === 2 && (
           <section className="step">
-            <Title text={t.boardTitle} />
-
-            <div className="group">
-              <h3 className="h3">{t.alwaysOn}</h3>
-              <div className="pair">
-                <div>
-                  <h3 className="q">{t.fridge}</h3>
-                  <Rows<Fridge> value={inp.fridge} prefix="f_" options={t.fridges} onChange={v => set({ fridge: v })} />
-                </div>
-                <div>
-                  <h3 className="q">{t.heating}</h3>
-                  <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set({ heating: v })} />
-                </div>
+            <Title text={t.alwaysTitle} />
+            <div className="pair">
+              <div>
+                <h3 className="q">{t.fridge}</h3>
+                <Rows<Fridge> value={inp.fridge} prefix="f_" options={t.fridges} onChange={v => set({ fridge: v })} />
+              </div>
+              <div>
+                <h3 className="q">{t.heating}</h3>
+                <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set({ heating: v })} />
               </div>
             </div>
-
-            {(['daily', 'heavy'] as const).map(group => (
-              <div key={group} className="group">
-                <h3 className="h3">{group === 'daily' ? t.everyday : t.heavy}</h3>
-                <p className="hint">{group === 'daily' ? t.everydaySub : t.heavySub}</p>
-                <div className="tiles">
-                  {APPLIANCES.filter(a => a.group === group).map(a => {
-                    const on = inp.selected.includes(a.id)
-                    const use = applianceUse(a.id, inp)
-                    const custom = !!inp.overrides[a.id]
-                    return (
-                      <div key={a.id} className={'tile' + (on ? ' on' : '')}>
-                        <button type="button" className="tilebtn" aria-pressed={on} onClick={() => toggle(a.id)}>
-                          <span className="tick"><Icon name="check" size={18} /></span>
-                          <Icon name={a.id} size={40} />
-                          <strong>{t.appliances[a.id]}</strong>
-                          <span className="meta">{use.hours > 0 ? `${fmt(use.watts)} W · ${use.hours} h ${t.perDay}` : t.notInSeason}{custom ? ' *' : ''}</span>
-                        </button>
-                        {on && (editing === a.id
-                          ? <Adjust watts={use.watts} hours={use.hours} heavy={group === 'heavy'}
-                              onChange={o => setOverride(a.id, o)} onReset={() => setOverride(a.id, null)}
-                              onDone={() => setEditing(null)} custom={custom} />
-                          : <button type="button" className="link" onClick={() => setEditing(a.id)}>{t.adjust}</button>)}
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            ))}
           </section>
         )}
 
-        {step === 3 && (
+        {step === 3 && (() => { const group = 'daily' as const; return (
+          <section className="step">
+            <Title text={t.dailyTitle} />
+            <p className="sub">{t.everydaySub}</p>
+            <div className="tiles">
+              {APPLIANCES.filter(a => a.group === group).map(a => {
+                const on = inp.selected.includes(a.id)
+                const use = applianceUse(a.id, inp)
+                const custom = !!inp.overrides[a.id]
+                return (
+                  <div key={a.id} className={'tile' + (on ? ' on' : '')}>
+                    <button type="button" className="tilebtn" aria-pressed={on} onClick={() => toggle(a.id)}>
+                      <span className="tick"><Icon name="check" size={18} /></span>
+                      <Icon name={a.id} size={40} />
+                      <strong>{t.appliances[a.id]}</strong>
+                      <span className="meta">{use.hours > 0 ? `${fmt(use.watts)} W · ${use.hours} h ${t.perDay}` : t.notInSeason}{custom ? ' *' : ''}</span>
+                    </button>
+                    {on && (editing === a.id
+                      ? <Adjust watts={use.watts} hours={use.hours} heavy={group === 'heavy'}
+                          onChange={o => setOverride(a.id, o)} onReset={() => setOverride(a.id, null)}
+                          onDone={() => setEditing(null)} custom={custom} />
+                      : <button type="button" className="link" onClick={() => setEditing(a.id)}>{t.adjust}</button>)}
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        ) })()}
+
+        {step === 4 && (() => { const group = 'heavy' as const; return (
+          <section className="step">
+            <Title text={t.heavyTitle} />
+            <p className="sub">{t.heavySub}</p>
+            <div className="tiles">
+              {APPLIANCES.filter(a => a.group === group).map(a => {
+                const on = inp.selected.includes(a.id)
+                const use = applianceUse(a.id, inp)
+                const custom = !!inp.overrides[a.id]
+                return (
+                  <div key={a.id} className={'tile' + (on ? ' on' : '')}>
+                    <button type="button" className="tilebtn" aria-pressed={on} onClick={() => toggle(a.id)}>
+                      <span className="tick"><Icon name="check" size={18} /></span>
+                      <Icon name={a.id} size={40} />
+                      <strong>{t.appliances[a.id]}</strong>
+                      <span className="meta">{use.hours > 0 ? `${fmt(use.watts)} W · ${use.hours} h ${t.perDay}` : t.notInSeason}{custom ? ' *' : ''}</span>
+                    </button>
+                    {on && (editing === a.id
+                      ? <Adjust watts={use.watts} hours={use.hours} heavy={group === 'heavy'}
+                          onChange={o => setOverride(a.id, o)} onReset={() => setOverride(a.id, null)}
+                          onDone={() => setEditing(null)} custom={custom} />
+                      : <button type="button" className="link" onClick={() => setEditing(a.id)}>{t.adjust}</button>)}
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        ) })()}
+
+        {step === 5 && (
           <section className="step">
             <Title text={t.chargeTitle} />
             <p className="sub">{t.chargeSub}</p>
@@ -207,19 +232,19 @@ export default function App() {
               options={Object.entries(t.solars) as [SolarChoice, string][]} onChange={v => set({ solar: v })} />
             <h3 className="q">{t.driveTitle}</h3>
             <Segmented<Driving> label={t.driveTitle} value={inp.driving}
-              options={Object.entries(t.drives) as [Driving, string][]} onChange={v => set({ driving: v })} onDouble={() => go(4)} />
+              options={Object.entries(t.drives) as [Driving, string][]} onChange={v => set({ driving: v })} onDouble={() => go(6)} />
             <p className="hint below">{t.driveHint}</p>
           </section>
         )}
 
-        {step === 4 && <ResultView res={res} inp={inp} set={set} />}
+        {step === 6 && <ResultView res={res} inp={inp} set={set} />}
       </main>
 
       <footer className="navbar"><div className="wrap">
         {step > 0 ? <button type="button" className="btn ghost" onClick={() => go(step - 1)}>{t.back}</button> : <span />}
-        {step === 2 && <div className="tally" aria-live="polite"><span>{t.tally}</span><strong>{fmt(res.dailyWh)} Wh {t.perDay}</strong></div>}
-        {step < 4
-          ? <button type="button" className="btn primary" onClick={() => go(step + 1)}>{step === 3 ? t.showAdvice : t.next}</button>
+        {step >= 2 && step <= 4 && <div className="tally" aria-live="polite"><span>{t.tally}</span><strong>{fmt(res.dailyWh)} Wh {t.perDay}</strong></div>}
+        {step < 6
+          ? <button type="button" className="btn primary" onClick={() => go(step + 1)}>{step === 5 ? t.showAdvice : t.next}</button>
           : <button type="button" className="btn ghost" onClick={() => { setInp(initial); setSeen(0); go(0) }}>{t.startOver}</button>}
       </div></footer>
     </div>
