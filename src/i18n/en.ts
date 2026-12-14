@@ -20,7 +20,7 @@ export const en = {
   travelSub: 'This sets how many days your battery has to manage on its own.',
   styles: {
     campsite: ['Mostly at campsites with power', 'The battery covers the drive and the night in between'],
-    mix: ['A mix', 'Now and then a few days without a hookup'],
+    mix: ['A mix', 'Now and then a few days off-grid'],
     offgrid: ['Mostly off-grid', 'Several days free standing between charging moments'],
   },
   seasonTitle: 'When do you *travel*?',
@@ -38,7 +38,7 @@ export const en = {
   heatings: {
     gas: ['Gas heater', 'Only the fan runs on the battery'],
     diesel: ['Diesel heater', 'Only the fan runs on the battery'],
-    electric: ['Electric', 'Only on shore power'],
+    electric: ['Electric', 'Not used off-grid'],
     none: ['No heating', ''],
   },
   everyday: 'Every day',
