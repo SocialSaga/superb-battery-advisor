@@ -60,7 +60,7 @@ function doubleTap(key: string, action?: () => void) {
 
 
 const initial: Inputs = {
-  vehicle: 'motorhome', style: 'mix', heatNeed: 'few', fridge: 'compressor', heating: 'little', cooling: 'little', coolNeed: 'none',
+  vehicle: 'motorhome', style: 'mix', heatNeed: 'few', fridge: 'compressor', heating: 'little', cooling: 'none', coolNeed: 'few',
   selected: APPLIANCES.filter(a => a.defaultOn).map(a => a.id),
   overrides: {}, solar: 'none', driving: 'some',
 }
@@ -231,8 +231,10 @@ export default function App() {
                 <div key={k} className="climate">
                   <h3 className="q">{t.relyQ[k]}</h3>
                   <Rows<Reliance> value={inp[rel]} prefix={k + '_'} options={t.rely[k]} onChange={v => set({ [rel]: v } as Partial<Inputs>)} />
-                  <h3 className="q sub2">{t.howOften}</h3>
-                  <Rows<HeatNeed> value={inp[need]} prefix="n_" options={t.often} onChange={v => set({ [need]: v } as Partial<Inputs>)} />
+                  {inp[rel] !== 'none' && <>
+                    <h3 className="q sub2">{t.howOften}</h3>
+                    <Rows<HeatNeed> value={inp[need]} prefix="n_" options={t.often} onChange={v => set({ [need]: v } as Partial<Inputs>)} />
+                  </>}
                 </div>
               )
             })}
@@ -365,9 +367,8 @@ const INFO_MAIL = 'info@super-b.com'
 function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp: Inputs; set: (p: Partial<Inputs>) => void }) {
   // Heating or cooling with a compressor off-grid is rare and easy to misread as use on
   // campsite power: flag it when it drives the advice, and let people switch it off.
-  const [last, setLast] = useState<{ heatNeed: HeatNeed; coolNeed: HeatNeed }>({
-    heatNeed: inp.heatNeed === 'none' ? 'few' : inp.heatNeed, coolNeed: inp.coolNeed === 'none' ? 'few' : inp.coolNeed })
-  const heavyClimate = (['heating', 'cooling'] as const).filter(id => inp[id] === 'lot')
+  // Remember which were 'a lot' when the advice opened, so their switches stay after turning off
+  const [heavyClimate] = useState(() => (['heating', 'cooling'] as const).filter(id => inp[id] === 'lot'))
   const lead = res.lines[0]?.id
   const notice = (lead === 'heating' || lead === 'cooling') && inp[lead] === 'lot' ? lead : null
   const heavy = APPLIANCES.filter(a => a.group === 'heavy')
@@ -420,15 +421,11 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
           <span className="optlabel">{t.whatIfTitle}</span>
           <p className="hint">{t.whatIfSub}</p>
           {heavyClimate.map(id => {
-            const need = id === 'heating' ? 'heatNeed' : 'coolNeed'
             return (
               <label key={id} className="switch">
                 <span>{t.climateSwitch[id]}</span>
-                <input type="checkbox" checked={inp[need] !== 'none'}
-                  onChange={e => {
-                    if (!e.target.checked) setLast({ ...last, [need]: inp[need] })
-                    set({ [need]: e.target.checked ? last[need] : 'none' } as Partial<Inputs>)
-                  }} />
+                <input type="checkbox" checked={inp[id] === 'lot'}
+                  onChange={e => set({ [id]: e.target.checked ? 'lot' : 'none' } as Partial<Inputs>)} />
                 <i aria-hidden="true" />
               </label>
             )

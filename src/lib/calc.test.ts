@@ -13,9 +13,9 @@ function p(o: Partial<Inputs> & { extra?: Extra[]; off?: Extra[]; wp?: number })
   const used = (o.extra ?? []).filter(id => !heavy(id) || (o.off ?? []).includes(id))
   const aircon = used.includes('airco'), fan = used.includes('fan')
   return {
-    vehicle: o.vehicle ?? 'motorhome', style: o.style ?? 'campsite', heatNeed: o.heatNeed ?? 'none',
-    fridge: 'compressor', heating: 'little',
-    cooling: aircon ? 'lot' : 'little', coolNeed: aircon || fan ? 'few' : 'none',
+    vehicle: o.vehicle ?? 'motorhome', style: o.style ?? 'campsite', heatNeed: o.heatNeed ?? 'few',
+    fridge: 'compressor', heating: o.heatNeed ? 'little' : 'none',
+    cooling: aircon ? 'lot' : fan ? 'little' : 'none', coolNeed: 'few',
     selected: [...kit, ...used.filter((id): id is ApplianceId => id !== 'fan' && id !== 'airco')], overrides: {},
     solar: 'none', solarWpExact: o.wp ?? 0, driving: o.driving ?? 'rarely',
   }

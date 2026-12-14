@@ -3,6 +3,8 @@ import type { ReactElement } from 'react'
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
 const paths: Record<string, ReactElement> = {
+  heat_none: (<g {...P}><circle cx="24" cy="24" r="15" /><path d="M13.5 34.5l21-21" /></g>),
+  cool_none: (<g {...P}><circle cx="24" cy="24" r="15" /><path d="M13.5 34.5l21-21" /></g>),
   heat_little: (<g {...P}><path d="M24 43c-7 0-11-5-11-11 0-7 6-10 7-18 4 3 6 7 6 11 2-1 3-3 3-5 4 3 6 8 6 12 0 6-4 11-11 11z" /></g>),
   heat_lot: (<g {...P}><rect x="6" y="10" width="36" height="12" rx="2" /><path d="M10 18h28" /><path d="M17 28c-2 2-2 4 0 6s2 4 0 6M24 28c-2 2-2 4 0 6s2 4 0 6M31 28c-2 2-2 4 0 6s2 4 0 6" /></g>),
   cool_little: (<g {...P}><circle cx="24" cy="24" r="3" /><path d="M24 21c-2-6 0-12 6-12 4 0 4 6-3 12M27 25c6-1 11 3 9 8-2 3-7 1-10-5M21 25c-4 5-11 6-12 1-1-4 4-6 11-3" /><circle cx="24" cy="24" r="17" /></g>),

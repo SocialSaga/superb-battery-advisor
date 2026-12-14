@@ -86,18 +86,20 @@ export const APPLIANCES: Appliance[] = [
 // Climate control: how much the battery is relied on for heating and cooling off-grid,
 // and how often. 'A little' is a fan (gas or diesel heater, roof fan), 'a lot' runs a
 // compressor through the inverter (heat pump, air conditioning).
-export type Reliance = 'little' | 'lot'
-export type HeatNeed = 'none' | 'few' | 'evenings' | 'allday'
+export type Reliance = 'none' | 'little' | 'lot'
+export type HeatNeed = 'few' | 'evenings' | 'allday'
 export const CLIMATE = {
   heat: {
+    none: { watts: 0 },
     little: { watts: 20 }, // fan and electronics of a gas or diesel heater
     lot: { watts: 500, ac: true, peakW: 1000 }, // heat pump cycles: 500 W on average while heating
-    hours: { none: 0, few: 6, evenings: 14, allday: 20 } as Record<HeatNeed, number>,
+    hours: { few: 6, evenings: 14, allday: 20 } as Record<HeatNeed, number>,
   },
   cool: {
+    none: { watts: 0 },
     little: { watts: 20 }, // roof fan
     lot: { watts: 1000, ac: true, peakW: 1000 }, // air conditioning
-    hours: { none: 0, few: 3, evenings: 10, allday: 20 } as Record<HeatNeed, number>,
+    hours: { few: 3, evenings: 10, allday: 20 } as Record<HeatNeed, number>,
   },
 }
 export type Fridge = 'compressor' | 'absorption' | 'none'
