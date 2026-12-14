@@ -55,6 +55,7 @@ export const en = {
   done: 'Done',
   reset: 'Reset to average',
   power: 'Power',
+  avgPower: 'Average power, day and night',
   hoursPerDay: 'Hours per day',
   average: 'Average',
   perDay: 'a day',

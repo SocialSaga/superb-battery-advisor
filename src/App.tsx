@@ -77,7 +77,7 @@ export default function App() {
   const [step, setStep] = useState(0)
   const [seen, setSeen] = useState(0)
   const [inp, setInp] = useState<Inputs>(initial)
-  const [editing, setEditing] = useState<ApplianceId | null>(null)
+  const [editing, setEditing] = useState<string | null>(null)
   const set = (p: Partial<Inputs>) => setInp(s => ({ ...s, ...p }))
   const res = useMemo(() => calculate(inp), [inp])
 
@@ -109,10 +109,11 @@ export default function App() {
               <span className="tick"><Icon name="check" size={18} /></span>
               <Icon name={a.id} size={40} />
               <strong>{t.appliances[a.id]}</strong>
-              <span className="meta">{use.hours > 0 ? `${fmt(use.watts)} W · ${use.hours} h ${t.perDay}` : t.notInSeason}{custom ? ' *' : ''}</span>
+              <span className="meta">{group === 'always' ? fill(t.aboutWh, { wh: fmt(use.watts * 24) })
+                : use.hours > 0 ? `${fmt(use.watts)} W · ${use.hours} h ${t.perDay}` : t.notInSeason}{custom ? ' *' : ''}</span>
             </button>
             {on && (editing === a.id
-              ? <Adjust watts={use.watts} hours={use.hours} heavy={group === 'heavy'}
+              ? <Adjust watts={use.watts} hours={use.hours} heavy={group === 'heavy'} allDay={group === 'always'}
                   onChange={o => setOverride(a.id, o)} onReset={() => setOverride(a.id, null)}
                   onDone={() => setEditing(null)} custom={custom} />
               : <button type="button" className="link" onClick={() => setEditing(a.id)}>{t.adjust}</button>)}
@@ -184,8 +185,12 @@ export default function App() {
                   <span className="tick"><Icon name="check" size={18} /></span>
                   <Icon name="f_compressor" size={40} />
                   <strong>{t.fridgeTile}</strong>
-                  <span className="meta">{fill(t.aboutWh, { wh: fmt(fridgeWh(inp)) })}</span>
+                  <span className="meta">{fill(t.aboutWh, { wh: fmt(fridgeWh(inp)) })}{inp.fridgeW ? ' *' : ''}</span>
                 </button>
+                {inp.fridge === 'compressor' && (editing === 'fridge'
+                  ? <Adjust watts={Math.round(fridgeWh(inp) / 24)} hours={24} heavy={false} allDay custom={!!inp.fridgeW}
+                      onChange={o => set({ fridgeW: o.watts })} onReset={() => set({ fridgeW: undefined })} onDone={() => setEditing(null)} />
+                  : <button type="button" className="link" onClick={() => setEditing('fridge')}>{t.adjust}</button>)}
               </div>
             ))}
             <p className="hint below">{t.fridgeHint}</p>
@@ -262,16 +267,19 @@ function Stepper({ label, value, unit, step, min, max, onChange }: {
   )
 }
 
-function Adjust({ watts, hours, heavy, custom, onChange, onReset, onDone }: {
-  watts: number; hours: number; heavy: boolean; custom: boolean
+function Adjust({ watts, hours, heavy, allDay, custom, onChange, onReset, onDone }: {
+  watts: number; hours: number; heavy: boolean; allDay?: boolean; custom: boolean
   onChange: (o: Override) => void; onReset: () => void; onDone: () => void
 }) {
   return (
     <div className="adjust">
-      <Stepper label={t.power} value={watts} unit="W" step={heavy ? 100 : 5} min={heavy ? 100 : 5} max={heavy ? 3500 : 300}
-        onChange={w => onChange({ watts: w, hours })} />
-      <Stepper label={t.hoursPerDay} value={hours} unit="h" step={hours < 1 || heavy ? 0.25 : 0.5} min={0} max={24}
-        onChange={h => onChange({ watts, hours: h })} />
+      {allDay
+        ? <Stepper label={t.avgPower} value={watts} unit="W" step={1} min={1} max={100}
+            onChange={w => onChange({ watts: w, hours: 24 })} />
+        : <Stepper label={t.power} value={watts} unit="W" step={heavy ? 100 : 5} min={heavy ? 100 : 5} max={heavy ? 3500 : 300}
+            onChange={w => onChange({ watts: w, hours })} />}
+      {!allDay && <Stepper label={t.hoursPerDay} value={hours} unit="h" step={hours < 1 || heavy ? 0.25 : 0.5} min={0} max={24}
+        onChange={h => onChange({ watts, hours: h })} />}
       <div className="adjrow">
         {custom && <button type="button" className="link" onClick={onReset}>{t.reset}</button>}
         <button type="button" className="link" onClick={onDone}>{t.done}</button>

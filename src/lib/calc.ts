@@ -10,6 +10,7 @@ export interface Inputs {
   vehicle: Vehicle
   style: TravelStyle
   heatNeed: HeatNeed
+  fridgeW?: number // exact average power of the compressor fridge, if known
   fridge: Fridge
   heating: Heating
   selected: ApplianceId[]
@@ -45,8 +46,8 @@ export function applianceUse(id: ApplianceId, inputs: Inputs) {
   return { watts, hours }
 }
 
-export const fridgeWh = (inputs: Pick<Inputs, 'vehicle'>) =>
-  VEHICLES[inputs.vehicle].fridgeWh[S[ASSUMPTIONS.planningDay.fridge]]
+export const fridgeWh = (inputs: Pick<Inputs, 'vehicle' | 'fridgeW'>) =>
+  inputs.fridgeW ? inputs.fridgeW * 24 : VEHICLES[inputs.vehicle].fridgeWh[S[ASSUMPTIONS.planningDay.fridge]]
 
 export function calculate(inputs: Inputs): Result {
   const A = ASSUMPTIONS

@@ -25,10 +25,10 @@ const cases: [string, Inputs, string, number][] = [
   ['mix induction, heating a few hours', p({ style: 'mix', heatNeed: 'few', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 200, driving: 'some' }), 'Sigma 12V230Ah', 202],
   ['mix airfryer no solar', p({ style: 'mix', extra: ['coffee', 'airfryer'], off: ['coffee', 'airfryer'], driving: 'most' }), 'Epsilon 12V180Ah', 152],
   ['off-grid light', p({ style: 'offgrid', extra: ['fan'], wp: 200 }), 'Epsilon 12V120Ah', 102],
-  ['off-grid worker, heating a few hours', p({ style: 'offgrid', heatNeed: 'few', extra: ['laptop', 'starlink', 'coffee'], off: ['coffee'], wp: 300, driving: 'some' }), 'Sigma 12V230Ah', 198],
+  ['off-grid worker, heating a few hours', p({ style: 'offgrid', heatNeed: 'few', extra: ['laptop', 'starlink', 'coffee'], off: ['coffee'], wp: 300, driving: 'some' }), 'Sigma 12V460Ah', 251],
   ['off-grid diesel, evenings and nights', p({ style: 'offgrid', heatNeed: 'evenings', heating: 'diesel', extra: ['coffee'], off: ['coffee'], wp: 200, driving: 'some' }), 'Sigma 12V230Ah', 182],
-  ['large off-grid induction', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan'], off: ['coffee', 'induction'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 394],
-  ['large off-grid airco', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan', 'airco'], off: ['coffee', 'induction', 'airco'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 1371],
+  ['large off-grid induction', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan'], off: ['coffee', 'induction'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 447],
+  ['large off-grid airco', p({ vehicle: 'large', style: 'offgrid', extra: ['laptop', 'starlink', 'coffee', 'induction', 'fan', 'airco'], off: ['coffee', 'induction', 'airco'], wp: 400, driving: 'some' }), 'Sigma 12V460Ah', 1423],
   ['large campsite', p({ vehicle: 'large', extra: ['coffee', 'induction'] }), 'Epsilon 12V100Ah', 93],
   ['large mix, heating a few hours', p({ vehicle: 'large', style: 'mix', heatNeed: 'few', extra: ['laptop', 'coffee', 'induction'], off: ['coffee', 'induction'], wp: 300, driving: 'some' }), 'Sigma 12V460Ah', 240],
 ]
@@ -40,11 +40,12 @@ describe('test profiles from the sheet', () => {
       expect(r.advice?.battery.name).toBe(battery)
     })
   }
-  it('airco profile needs three Sigma 460', () => {
-    expect(calculate(cases[11][1]).advice?.count).toBe(3)
+  it('airco profile needs four Sigma 460, with three as close fit', () => {
+    expect(calculate(cases[11][1]).advice?.count).toBe(4)
+    expect(calculate(cases[11][1]).careful?.option.count).toBe(3)
   })
   it('close calls match the sheet', () => {
     const cc = cases.map(c => calculate(c[1]).careful?.option.battery.name ?? null)
-    expect(cc).toEqual([null, null, null, null, 'Epsilon 12V180Ah', null, null, null, null, 'Epsilon 12V180Ah', null, null, null, 'Sigma 12V230Ah'])
+    expect(cc).toEqual([null, null, null, null, 'Epsilon 12V180Ah', null, null, null, 'Sigma 12V230Ah', 'Epsilon 12V180Ah', null, 'Sigma 12V460Ah', null, 'Sigma 12V230Ah'])
   })
 })

@@ -66,7 +66,7 @@ export interface Appliance {
 export const APPLIANCES: Appliance[] = [
   // Always on: average draw over 24 hours
   { id: 'freezer', group: 'always', watts: 12, hours: [24, 24, 24], ac: false, defaultOn: false },
-  { id: 'starlink', group: 'always', watts: 25, hours: [12, 12, 12], ac: false, defaultOn: false }, // Mini; many switch it off at night, so 12 h by default
+  { id: 'starlink', group: 'always', watts: 20, hours: [24, 24, 24], ac: false, defaultOn: false }, // Mini, average over a day incl. quiet hours
   { id: 'router', group: 'always', watts: 8, hours: [24, 24, 24], ac: false, defaultOn: false },
   { id: 'inverter', group: 'always', watts: 12, hours: [24, 24, 24], ac: false, defaultOn: false }, // idle draw when left on
   { id: 'lights', group: 'daily', watts: 20, hours: [2, 4, 6], ac: false, defaultOn: true },
