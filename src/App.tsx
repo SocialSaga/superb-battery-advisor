@@ -192,7 +192,6 @@ export default function App() {
 
         {step === 3 && (
           <section className="step">
-            <p className="eyebrow">{t.eyebrow}</p>
             <Title text={t.alwaysTitle} />
             <p className="sub">{t.alwaysSub}</p>
             {tiles('always', (
@@ -216,7 +215,6 @@ export default function App() {
 
         {step === 4 && (
           <section className="step">
-            <p className="eyebrow">{t.eyebrow}</p>
             <Title text={t.climateTitle} />
             {(['heat', 'cool'] as const).map(k => {
               const rel = k === 'heat' ? 'heating' : 'cooling'
@@ -235,7 +233,6 @@ export default function App() {
 
         {step === 5 && (
           <section className="step">
-            <p className="eyebrow">{t.eyebrow}</p>
             <Title text={t.dailyTitle} />
             <p className="sub">{t.everydaySub}</p>
             {tiles('daily')}
@@ -244,7 +241,6 @@ export default function App() {
 
         {step === 6 && (
           <section className="step">
-            <p className="eyebrow">{t.eyebrow}</p>
             <Title text={t.heavyTitle} />
             <p className="sub">{t.heavySub}</p>
             {tiles('heavy')}
