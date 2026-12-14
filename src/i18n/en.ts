@@ -37,9 +37,9 @@ export const en = {
   },
   heating: 'How do you heat?',
   heatings: {
-    gas: ['Gas heater', 'Fan runs on the battery'],
-    diesel: ['Diesel heater', 'Fan runs on the battery'],
-    electric: ['Electric', 'Not used off-grid'],
+    gas: ['Gas heater', 'Uses a little battery power'],
+    diesel: ['Diesel heater', 'Uses a little battery power'],
+    electric: ['Electric', 'Usually not off-grid'],
     none: ['No heating', ''],
   },
   everydaySub: 'The usual ones are already ticked.',
