@@ -79,9 +79,9 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .card {
   display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
   background: transparent; border: 1px solid var(--line); border-radius: var(--r);
-  padding: 26px 24px 24px; min-height: 200px; transition: border-color .15s, background .15s;
+  padding: 26px 24px 24px; transition: border-color .15s, background .15s;
 }
-.card svg { color: var(--muted); margin-bottom: auto; flex: none; }
+.card svg { color: var(--muted); flex: none; }
 .card strong { margin-top: 28px; }
 .card strong { font-size: 26px; font-weight: 400; line-height: 1.1; }
 .card span { color: var(--muted); font-weight: 300; font-size: 18px; line-height: 1.3; }

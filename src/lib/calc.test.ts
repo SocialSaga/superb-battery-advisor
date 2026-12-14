@@ -2,14 +2,15 @@ import { describe, it, expect } from 'vitest'
 import { calculate, type Inputs } from './calc'
 import { APPLIANCES, type ApplianceId } from '../data/config'
 
-// Test profiles from the sheet ("Test profiles" tab)
+// Test profiles from the sheet ("Test profiles" tab). The sheet's season maps to the heating question:
+// summer = hardly ever, spring-autumn = a few hours a day, winter = evenings and nights.
 const kit: ApplianceId[] = ['lights', 'pump', 'phones', 'tv']
-function p(o: Partial<Inputs> & { extra?: ApplianceId[]; off?: ApplianceId[]; wp?: number }): Inputs {
+function p(o: Partial<Inputs> & { season?: 'summer' | 'shoulder' | 'winter'; extra?: ApplianceId[]; off?: ApplianceId[]; wp?: number }): Inputs {
   // A heavy appliance only counts when it is used off the hookup; in the tool that means: ticked
   const heavy = (id: ApplianceId) => APPLIANCES.find(a => a.id === id)!.group === 'heavy'
   const extra = (o.extra ?? []).filter(id => !heavy(id) || (o.off ?? []).includes(id))
   return {
-    vehicle: o.vehicle ?? 'motorhome', style: o.style ?? 'campsite', season: o.season ?? 'summer',
+    vehicle: o.vehicle ?? 'motorhome', style: o.style ?? 'campsite', heatNeed: ({ summer: 'none', shoulder: 'few', winter: 'evenings' } as const)[o.season ?? 'summer'],
     fridge: 'compressor', heating: o.heating ?? 'gas',
     selected: [...kit, ...extra], overrides: {},
     solar: 'none', solarWpExact: o.wp ?? 0, driving: o.driving ?? 'rarely',

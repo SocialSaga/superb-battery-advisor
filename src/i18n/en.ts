@@ -23,8 +23,6 @@ export const en = {
     mix: ['A mix', 'Now and then a few days off-grid'],
     offgrid: ['Mostly off-grid', 'Several days free standing between charging moments'],
   },
-  seasonTitle: 'When do you *travel*?',
-  seasons: { summer: 'Summer', shoulder: 'Spring to autumn', winter: 'All year, winter too' },
 
   alwaysTitle: 'What runs *day and night*?',
   dailyTitle: 'What do you use *every day*?',
@@ -36,6 +34,8 @@ export const en = {
     none: ['No fridge', ''],
   },
   heating: 'How do you heat?',
+  heatNeed: 'How often do you need heating?',
+  heatNeeds: { none: 'Hardly ever', few: 'A few hours a day', evenings: 'Evenings and nights', allday: 'Day and night' },
   heatings: {
     gas: ['Gas heater', 'Uses a little battery power'],
     diesel: ['Diesel heater', 'Uses a little battery power'],
@@ -54,8 +54,7 @@ export const en = {
   average: 'Average',
   perDay: 'a day',
   tally: 'From your battery',
-  notInSeason: 'Not used in this season',
-  notInSummer: 'Not needed in summer',
+  notInSeason: 'Not used in cooler weather',
   appliances: {
     lights: 'Lighting',
     pump: 'Water pump',

@@ -74,11 +74,20 @@ export const APPLIANCES: Appliance[] = [
 ]
 
 export const HEATING = {
-  gas: { watts: 14, hours: [0, 6, 14] as BySeason },
-  diesel: { watts: 25, hours: [0, 6, 14] as BySeason },
-  // Electric heating is not used off-grid; on the battery it would empty it within hours
-  electric: { watts: 0, hours: [0, 0, 0] as BySeason },
-  none: { watts: 0, hours: [0, 0, 0] as BySeason },
+  gas: { watts: 14 },
+  diesel: { watts: 25 },
+  // Electric heating is usually not used off-grid; on the battery it would empty it within hours
+  electric: { watts: 0 },
+  none: { watts: 0 },
+}
+// How often the heating is on. It sets the heating hours and also stands in for the
+// climate (season and place): it decides the solar yield, fridge load and seasonal appliances.
+export type HeatNeed = 'none' | 'few' | 'evenings' | 'allday'
+export const HEAT_NEED: Record<HeatNeed, { climate: Season; hours: number }> = {
+  none: { climate: 'summer', hours: 0 },
+  few: { climate: 'shoulder', hours: 6 },
+  evenings: { climate: 'winter', hours: 14 },
+  allday: { climate: 'winter', hours: 20 },
 }
 export type Heating = keyof typeof HEATING
 export type Fridge = 'compressor' | 'absorption' | 'none'

@@ -4,7 +4,7 @@ import { Icon } from './components/Icons'
 import logo from './assets/logo-white.png'
 import {
   APPLIANCES, type ApplianceId, type Driving, type Fridge, type Heating,
-  type Option, type Season, type SolarChoice, type TravelStyle, type Vehicle,
+  type HeatNeed, type Option, type SolarChoice, type TravelStyle, type Vehicle,
 } from './data/config'
 import { applianceUse, calculate, type Inputs, type Override } from './lib/calc'
 
@@ -68,7 +68,7 @@ function Segmented<T extends string>({ value, options, onChange, label, onDouble
 }
 
 const initial: Inputs = {
-  vehicle: 'motorhome', style: 'mix', season: 'summer', fridge: 'compressor', heating: 'gas',
+  vehicle: 'motorhome', style: 'mix', heatNeed: 'few', fridge: 'compressor', heating: 'gas',
   selected: APPLIANCES.filter(a => a.defaultOn).map(a => a.id),
   overrides: {}, solar: 'none', driving: 'some',
 }
@@ -144,9 +144,6 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <H2 text={t.seasonTitle} />
-            <Segmented<Season> label={t.seasonTitle.replace(/\*/g, '')} value={inp.season}
-              options={Object.entries(t.seasons) as [Season, string][]} onChange={v => set({ season: v })} onDouble={() => go(2)} />
           </section>
         )}
 
@@ -156,10 +153,10 @@ export default function App() {
             <h3 className="q first">{t.fridge}</h3>
             <Rows<Fridge> value={inp.fridge} prefix="f_" options={t.fridges} onChange={v => set({ fridge: v })} />
             <h3 className="q">{t.heating}</h3>
-            <Rows<Heating> value={inp.heating} prefix="h_" onChange={v => set({ heating: v })}
-              options={inp.season === 'summer'
-                ? { ...t.heatings, gas: [t.heatings.gas[0], t.notInSummer], diesel: [t.heatings.diesel[0], t.notInSummer] }
-                : t.heatings} />
+            <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set({ heating: v })} />
+            <h3 className="q">{t.heatNeed}</h3>
+            <Segmented<HeatNeed> label={t.heatNeed} value={inp.heatNeed}
+              options={Object.entries(t.heatNeeds) as [HeatNeed, string][]} onChange={v => set({ heatNeed: v })} onDouble={() => go(3)} />
           </section>
         )}
 
