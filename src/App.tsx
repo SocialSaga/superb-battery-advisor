@@ -28,6 +28,9 @@ function H2({ text }: { text: string }) {
   return <h2 className="h2">{marked(text)}</h2>
 }
 
+// Heaters that draw from the battery get the follow-up question how often they run
+const usesBattery = (h: Heating) => h === 'gas' || h === 'diesel' || h === 'heatpump'
+
 // Option list with an icon and one line on what it means for the battery
 function Rows<T extends string>({ value, options, onChange, prefix, cols = 4, onDouble }: {
   value: T; options: Record<T, string[]>; onChange: (v: T) => void; prefix: string; cols?: number; onDouble?: () => void
@@ -200,10 +203,10 @@ export default function App() {
         {step === 3 && (
           <section className="step">
             <Title text={t.heatTitle} />
-            <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings}
-              onChange={v => set(v === 'gas' || v === 'diesel' ? { heating: v } : { heating: v, heatNeed: 'few' })}
-              onDouble={inp.heating === 'gas' || inp.heating === 'diesel' ? undefined : () => go(4)} />
-            {(inp.heating === 'gas' || inp.heating === 'diesel') && <>
+            <Rows<Heating> value={inp.heating} prefix="h_" cols={5} options={t.heatings}
+              onChange={v => set(usesBattery(v) ? { heating: v } : { heating: v, heatNeed: 'few' })}
+              onDouble={usesBattery(inp.heating) ? undefined : () => go(4)} />
+            {usesBattery(inp.heating) && <>
               <h3 className="q">{t.heatNeed}</h3>
               <Rows<HeatNeed> value={inp.heatNeed} prefix="n_" options={t.heatNeeds} onChange={v => set({ heatNeed: v })} onDouble={() => go(4)} />
             </>}

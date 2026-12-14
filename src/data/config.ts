@@ -85,17 +85,18 @@ export const APPLIANCES: Appliance[] = [
   { id: 'airco', group: 'heavy', watts: 1000, hours: [3, 3, 3], ac: true, peakW: 1000, defaultOn: false },
 ]
 
-export const HEATING = {
-  gas: { watts: 14 },
-  diesel: { watts: 25 },
+export type Heating = 'gas' | 'diesel' | 'heatpump' | 'electric' | 'none'
+export const HEATING: Record<Heating, { watts: number; ac?: boolean; peakW?: number }> = {
+  gas: { watts: 14 }, // fan and electronics
+  diesel: { watts: 25 }, // fan, fuel pump and electronics
+  heatpump: { watts: 500, ac: true, peakW: 1000 }, // air con heating: compressor cycles, average while heating
   // Electric heating is usually not used off-grid; on the battery it would empty it within hours
-  electric: { watts: 0 },
+  electric: { watts: 0 }, // loose electric heater or boiler element
   none: { watts: 0 },
 }
 // How often the heating is on: hours a day the heater fan runs on the battery.
 export type HeatNeed = 'none' | 'few' | 'evenings' | 'allday'
 export const HEAT_HOURS: Record<HeatNeed, number> = { none: 0, few: 6, evenings: 14, allday: 20 }
-export type Heating = keyof typeof HEATING
 export type Fridge = 'compressor' | 'absorption' | 'none'
 
 export interface Battery {

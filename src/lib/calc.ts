@@ -56,10 +56,11 @@ export function calculate(inputs: Inputs): Result {
 
   lines.push({ id: 'standby', wh: veh.standbyW * 24 })
   if (inputs.fridge === 'compressor') lines.push({ id: 'fridge', wh: fridgeWh(inputs) })
-  const heatWh = HEATING[inputs.heating].watts * HEAT_HOURS[inputs.heatNeed]
+  const heater = HEATING[inputs.heating]
+  const heatWh = heater.watts * HEAT_HOURS[inputs.heatNeed] / (heater.ac ? A.inverterEfficiency : 1)
   if (heatWh > 0) lines.push({ id: 'heating', wh: heatWh })
 
-  let peakW = 0
+  let peakW = heater.ac && heatWh > 0 ? heater.peakW ?? 0 : 0
   for (const a of APPLIANCES) {
     if (!inputs.selected.includes(a.id)) continue
     const { watts, hours } = applianceUse(a.id, inputs)

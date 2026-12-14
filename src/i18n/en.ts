@@ -44,7 +44,8 @@ export const en = {
   heatings: {
     gas: ['Gas heater', 'Uses a little battery power'],
     diesel: ['Diesel heater', 'Uses a little battery power'],
-    electric: ['Electric', 'Usually not off-grid'],
+    heatpump: ['Heat pump', 'Air con that also heats'],
+    electric: ['Electric heater', 'Usually not off-grid'],
     none: ['No heating', ''],
   },
   everydaySub: 'The usual ones are already ticked.',
@@ -78,12 +79,12 @@ export const en = {
     induction: 'Induction hob',
     hairdryer: 'Hair dryer',
     ebike: 'E-bike charging',
-    airco: 'Air con or heat pump',
+    airco: 'Air conditioning',
   } as Record<string, string>,
   lines: {
     standby: 'Standby (control panel, detectors)',
     fridge: 'Fridge',
-    heating: 'Heating (fan and electronics)',
+    heating: 'Heating',
   } as Record<string, string>,
 
   chargeTitle: 'How do you *charge*?',
