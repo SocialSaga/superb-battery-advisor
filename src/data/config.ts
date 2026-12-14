@@ -15,6 +15,10 @@ export const ASSUMPTIONS = {
   usableShare: 0.8, // Epsilon switches off at 20% SoC by default
   daysWithoutCharging: { campsite: 1, mix: 2, offgrid: 3 },
   solarWhPerWp: { summer: 4.0, shoulder: 2.25, winter: 1.28 }, // PVGIS, Germany
+  // The tool gives an indication and does not ask for season or place. It plans one typical
+  // travel day in the main season (summer): fridge load, solar yield and appliance hours.
+  // Heating comes on top, from the heating questions. This matches the calibrated profiles.
+  planningDay: { fridge: 'summer', solar: 'summer', appliances: 'summer' } as const,
   panelFactor: 0.7,
   driveCurrentA: 25,
   driveHours: { most: 1.5, some: 0.5, rarely: 0 },
@@ -80,15 +84,9 @@ export const HEATING = {
   electric: { watts: 0 },
   none: { watts: 0 },
 }
-// How often the heating is on. It sets the heating hours and also stands in for the
-// climate (season and place): it decides the solar yield, fridge load and seasonal appliances.
+// How often the heating is on: hours a day the heater fan runs on the battery.
 export type HeatNeed = 'none' | 'few' | 'evenings' | 'allday'
-export const HEAT_NEED: Record<HeatNeed, { climate: Season; hours: number }> = {
-  none: { climate: 'summer', hours: 0 },
-  few: { climate: 'shoulder', hours: 6 },
-  evenings: { climate: 'winter', hours: 14 },
-  allday: { climate: 'winter', hours: 20 },
-}
+export const HEAT_HOURS: Record<HeatNeed, number> = { none: 0, few: 6, evenings: 14, allday: 20 }
 export type Heating = keyof typeof HEATING
 export type Fridge = 'compressor' | 'absorption' | 'none'
 

@@ -1,5 +1,5 @@
 import {
-  APPLIANCES, ASSUMPTIONS, HEATING, HEAT_NEED, type HeatNeed, LADDER, SOLAR_WP, VEHICLES,
+  APPLIANCES, ASSUMPTIONS, HEATING, HEAT_HOURS, type HeatNeed, LADDER, SOLAR_WP, VEHICLES,
   type ApplianceId, type Driving, type Fridge, type Heating, type Option,
   type Season, type SolarChoice, type TravelStyle, type Vehicle,
 } from '../data/config'
@@ -34,11 +34,10 @@ export interface Result {
 }
 
 const S: Record<Season, 0 | 1 | 2> = { summer: 0, shoulder: 1, winter: 2 }
-export const climateOf = (inputs: Pick<Inputs, 'heatNeed'>): Season => HEAT_NEED[inputs.heatNeed].climate
 
 export function applianceUse(id: ApplianceId, inputs: Inputs) {
   const a = APPLIANCES.find(x => x.id === id)!
-  const si = S[climateOf(inputs)]
+  const si = S[ASSUMPTIONS.planningDay.appliances]
   const baseW = id === 'lights' ? VEHICLES[inputs.vehicle].lightsW : a.watts
   const o = inputs.overrides[id]
   const watts = o ? o.watts : baseW
@@ -48,13 +47,12 @@ export function applianceUse(id: ApplianceId, inputs: Inputs) {
 
 export function calculate(inputs: Inputs): Result {
   const A = ASSUMPTIONS
-  const si = S[climateOf(inputs)]
   const veh = VEHICLES[inputs.vehicle]
   const lines: Line[] = []
 
   lines.push({ id: 'standby', wh: veh.standbyW * 24 })
-  if (inputs.fridge === 'compressor') lines.push({ id: 'fridge', wh: veh.fridgeWh[si] })
-  const heatWh = HEATING[inputs.heating].watts * HEAT_NEED[inputs.heatNeed].hours
+  if (inputs.fridge === 'compressor') lines.push({ id: 'fridge', wh: veh.fridgeWh[S[A.planningDay.fridge]] })
+  const heatWh = HEATING[inputs.heating].watts * HEAT_HOURS[inputs.heatNeed]
   if (heatWh > 0) lines.push({ id: 'heating', wh: heatWh })
 
   let peakW = 0
@@ -72,7 +70,7 @@ export function calculate(inputs: Inputs): Result {
 
   const dailyWh = lines.reduce((s, l) => s + l.wh, 0)
   const chargeWh =
-    (inputs.solarWpExact ?? SOLAR_WP[inputs.solar]) * A.solarWhPerWp[climateOf(inputs)] * A.panelFactor +
+    (inputs.solarWpExact ?? SOLAR_WP[inputs.solar]) * A.solarWhPerWp[A.planningDay.solar] * A.panelFactor +
     A.driveCurrentA * A.voltage * A.driveHours[inputs.driving]
   const days = A.daysWithoutCharging[inputs.style]
   const shortfall = Math.max(0, dailyWh - chargeWh)
