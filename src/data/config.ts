@@ -17,7 +17,7 @@ export const ASSUMPTIONS = {
   solarWhPerWp: { summer: 4.0, shoulder: 2.25, winter: 1.28 }, // PVGIS, Germany
   // The tool gives an indication and does not ask for season or place. It plans one average
   // travel day between summer and winter (spring to autumn): fridge load, solar yield and
-  // appliance hours. Heating comes on top, from the heating questions.
+  // appliance hours. Heating and cooling come on top, from the climate questions.
   planningDay: { fridge: 'shoulder', solar: 'shoulder', appliances: 'shoulder' } as const,
   panelFactor: 0.7,
   driveCurrentA: 25,
@@ -50,8 +50,8 @@ export const VEHICLES: Record<Vehicle, { fridgeWh: BySeason; lightsW: number; st
 
 export type ApplianceId =
   | 'freezer' | 'router' | 'inverter'
-  | 'lights' | 'pump' | 'phones' | 'laptop' | 'tv' | 'fan' | 'starlink'
-  | 'coffee' | 'kettle' | 'microwave' | 'airfryer' | 'induction' | 'hairdryer' | 'ebike' | 'airco'
+  | 'lights' | 'pump' | 'phones' | 'laptop' | 'tv' | 'starlink'
+  | 'coffee' | 'kettle' | 'microwave' | 'airfryer' | 'induction' | 'hairdryer' | 'ebike'
 
 export interface Appliance {
   id: ApplianceId
@@ -74,7 +74,6 @@ export const APPLIANCES: Appliance[] = [
   { id: 'phones', group: 'daily', watts: 20, hours: [2, 2, 2], ac: false, defaultOn: true },
   { id: 'laptop', group: 'daily', watts: 60, hours: [3, 3, 3], ac: false, defaultOn: false },
   { id: 'tv', group: 'daily', watts: 30, hours: [2, 2, 3], ac: false, defaultOn: false },
-  { id: 'fan', group: 'daily', watts: 20, hours: [6, 3, 2], ac: false, defaultOn: false },
   { id: 'coffee', group: 'heavy', watts: 1260, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1260, defaultOn: false },
   { id: 'kettle', group: 'heavy', watts: 1500, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1500, defaultOn: false },
   { id: 'microwave', group: 'heavy', watts: 1200, hours: [0.15, 0.15, 0.15], ac: true, peakW: 1200, defaultOn: false },
@@ -82,22 +81,25 @@ export const APPLIANCES: Appliance[] = [
   { id: 'induction', group: 'heavy', watts: 900, hours: [0.5, 0.5, 0.5], ac: true, peakW: 2000, defaultOn: false },
   { id: 'hairdryer', group: 'heavy', watts: 1000, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1000, defaultOn: false },
   { id: 'ebike', group: 'heavy', watts: 150, hours: [1.5, 1.5, 1.5], ac: true, peakW: 150, defaultOn: false },
-  { id: 'airco', group: 'heavy', watts: 1000, hours: [3, 3, 3], ac: true, peakW: 1000, defaultOn: false },
 ]
 
-export type Heating = 'gas' | 'diesel' | 'electric' | 'none'
-export const HEATING: Record<Heating, { watts: number; ac?: boolean; peakW?: number }> = {
-  gas: { watts: 14 }, // fan and electronics
-  diesel: { watts: 25 }, // fan, fuel pump and electronics
-  // Electric heating is usually not used off-grid; on the battery it would empty it within hours
-  // Heat pump, air con or electric heater via the inverter. A heat pump cycles, so 500 W on
-  // average while heating. Most only heat electrically on campsite power: then 'hardly ever'.
-  electric: { watts: 500, ac: true, peakW: 1000 },
-  none: { watts: 0 },
-}
-// How often the heating is on: hours a day the heater fan runs on the battery.
+// Climate control: how much the battery is relied on for heating and cooling off-grid,
+// and how often. 'A little' is a fan (gas or diesel heater, roof fan), 'a lot' runs a
+// compressor through the inverter (heat pump, air conditioning).
+export type Reliance = 'little' | 'lot'
 export type HeatNeed = 'none' | 'few' | 'evenings' | 'allday'
-export const HEAT_HOURS: Record<HeatNeed, number> = { none: 0, few: 6, evenings: 14, allday: 20 }
+export const CLIMATE = {
+  heat: {
+    little: { watts: 20 }, // fan and electronics of a gas or diesel heater
+    lot: { watts: 500, ac: true, peakW: 1000 }, // heat pump cycles: 500 W on average while heating
+    hours: { none: 0, few: 6, evenings: 14, allday: 20 } as Record<HeatNeed, number>,
+  },
+  cool: {
+    little: { watts: 20 }, // roof fan
+    lot: { watts: 1000, ac: true, peakW: 1000 }, // air conditioning
+    hours: { none: 0, few: 3, evenings: 10, allday: 20 } as Record<HeatNeed, number>,
+  },
+}
 export type Fridge = 'compressor' | 'absorption' | 'none'
 
 export interface Battery {

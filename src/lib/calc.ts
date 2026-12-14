@@ -1,6 +1,6 @@
 import {
-  APPLIANCES, ASSUMPTIONS, HEATING, HEAT_HOURS, type HeatNeed, LADDER, SOLAR_WP, VEHICLES,
-  type ApplianceId, type Driving, type Fridge, type Heating, type Option,
+  APPLIANCES, ASSUMPTIONS, CLIMATE, type HeatNeed, LADDER, SOLAR_WP, VEHICLES,
+  type ApplianceId, type Driving, type Fridge, type Reliance, type Option,
   type Season, type SolarChoice, type TravelStyle, type Vehicle,
 } from '../data/config'
 
@@ -10,9 +10,11 @@ export interface Inputs {
   vehicle: Vehicle
   style: TravelStyle
   heatNeed: HeatNeed
+  cooling: Reliance
+  coolNeed: HeatNeed
   fridgeW?: number // exact average power of the compressor fridge, if known
   fridge: Fridge
-  heating: Heating
+  heating: Reliance
   selected: ApplianceId[]
   overrides: Partial<Record<ApplianceId, Override>>
   solar: SolarChoice
@@ -56,11 +58,19 @@ export function calculate(inputs: Inputs): Result {
 
   lines.push({ id: 'standby', wh: veh.standbyW * 24 })
   if (inputs.fridge === 'compressor') lines.push({ id: 'fridge', wh: fridgeWh(inputs) })
-  const heater = HEATING[inputs.heating]
-  const heatWh = heater.watts * HEAT_HOURS[inputs.heatNeed] / (heater.ac ? A.inverterEfficiency : 1)
-  if (heatWh > 0) lines.push({ id: 'heating', wh: heatWh })
+  let peakW = 0
+  for (const [id, c, rel, need] of [
+    ['heating', CLIMATE.heat, inputs.heating, inputs.heatNeed],
+    ['cooling', CLIMATE.cool, inputs.cooling, inputs.coolNeed],
+  ] as const) {
+    const dev: { watts: number; ac?: boolean; peakW?: number } = c[rel]
+    const wh = dev.watts * c.hours[need] / (dev.ac ? A.inverterEfficiency : 1)
+    if (wh > 0) {
+      lines.push({ id, wh })
+      if (dev.ac) peakW = Math.max(peakW, dev.peakW ?? dev.watts)
+    }
+  }
 
-  let peakW = heater.ac && heatWh > 0 ? heater.peakW ?? 0 : 0
   for (const a of APPLIANCES) {
     if (!inputs.selected.includes(a.id)) continue
     const { watts, hours } = applianceUse(a.id, inputs)

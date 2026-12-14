@@ -3,6 +3,10 @@ import type { ReactElement } from 'react'
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
 const paths: Record<string, ReactElement> = {
+  heat_little: (<g {...P}><path d="M24 43c-7 0-11-5-11-11 0-7 6-10 7-18 4 3 6 7 6 11 2-1 3-3 3-5 4 3 6 8 6 12 0 6-4 11-11 11z" /></g>),
+  heat_lot: (<g {...P}><rect x="6" y="10" width="36" height="12" rx="2" /><path d="M10 18h28" /><path d="M17 28c-2 2-2 4 0 6s2 4 0 6M24 28c-2 2-2 4 0 6s2 4 0 6M31 28c-2 2-2 4 0 6s2 4 0 6" /></g>),
+  cool_little: (<g {...P}><circle cx="24" cy="24" r="3" /><path d="M24 21c-2-6 0-12 6-12 4 0 4 6-3 12M27 25c6-1 11 3 9 8-2 3-7 1-10-5M21 25c-4 5-11 6-12 1-1-4 4-6 11-3" /><circle cx="24" cy="24" r="17" /></g>),
+  cool_lot: (<g {...P}><rect x="6" y="10" width="36" height="12" rx="2" /><path d="M10 18h28" /><path d="M24 27v14M18 30l12 8M30 30l-12 8" /></g>),
   freezer: (<g {...P}><rect x="10" y="8" width="28" height="32" rx="2" /><path d="M10 16h28M24 21v14M18 24l12 8M30 24l-12 8" /></g>),
   router: (<g {...P}><rect x="8" y="28" width="32" height="10" rx="2" /><path d="M14 33h.5M19 33h.5M16 28l-4-14M32 28l4-14" /><path d="M20 18a6 6 0 0 1 8 0M17 14a10 10 0 0 1 14 0" /></g>),
   inverter: (<g {...P}><rect x="8" y="10" width="32" height="28" rx="2" /><path d="M14 20h8M18 16v8M26 30c2-4 4-4 6 0s4 4 6 0" /><path d="M8 24h32" /></g>),

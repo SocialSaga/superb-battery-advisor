@@ -122,6 +122,16 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .group > .h3 { margin-top: 0; }
 .step > .title + .group, .step > .title + .pair, .step > .title + .rows { margin-top: 40px; }
 
+.climate + .climate { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--line); }
+.q.sub2 { font-size: 20px; color: var(--muted); margin-top: 28px; }
+.intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; max-width: 760px; }
+.introcard { border: 1px solid var(--line); border-radius: var(--r); padding: 26px 24px; display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+.introcard svg { margin-bottom: 20px; }
+.introcard strong { font-weight: 400; font-size: 24px; color: var(--ink); }
+.introcard span { font-weight: 300; font-size: 18px; }
+.introcard.on { border-color: var(--orange); background: var(--raise); }
+.introcard.on svg { color: var(--orange); }
+
 /* appliance tiles */
 .tiles { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 .tile { border: 1px solid var(--line); border-radius: var(--r); display: flex; flex-direction: column; transition: border-color .15s, background .15s; }
@@ -294,6 +304,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
   .facts span { font-size: 15px; }
   .facts strong { font-size: 28px; }
   .tiles, .rows, .rows.c5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intro { grid-template-columns: 1fr; }
   .row { padding: 16px; }
   .row strong { font-size: 19px; }
   .row small { font-size: 15px; }

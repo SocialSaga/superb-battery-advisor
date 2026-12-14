@@ -1,9 +1,9 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { en as t } from './i18n/en'
 import { Icon } from './components/Icons'
 import logo from './assets/logo-white.png'
 import {
-  APPLIANCES, type ApplianceId, type Driving, type Fridge, type Heating,
+  APPLIANCES, type ApplianceId, type Driving, type Reliance,
   type HeatNeed, type Option, type SolarChoice, type TravelStyle, type Vehicle,
 } from './data/config'
 import { applianceUse, calculate, fridgeWh, type Inputs, type Override } from './lib/calc'
@@ -29,10 +29,8 @@ function H2({ text }: { text: string }) {
 }
 
 // Steps shown in the progress bar; usage covers four screens
-const STEP_GROUPS = [[0], [1], [2, 3, 4, 5], [6], [7]]
+const STEP_GROUPS = [[0], [1], [2, 3, 4, 5, 6], [7], [8]]
 
-// Heaters that draw from the battery get the follow-up question how often they run
-const usesBattery = (h: Heating) => h !== 'none'
 
 // Option list with an icon and one line on what it means for the battery
 function Rows<T extends string>({ value, options, onChange, prefix, cols = 4, onDouble }: {
@@ -60,21 +58,9 @@ function doubleTap(key: string, action?: () => void) {
   else lastTap = { key, t: now }
 }
 
-function Segmented<T extends string>({ value, options, onChange, label, onDouble }: {
-  value: T; options: [T, string][]; onChange: (v: T) => void; label: string; onDouble?: () => void
-}) {
-  return (
-    <div className="seg" role="radiogroup" aria-label={label}>
-      {options.map(([k, l]) => (
-        <button key={k} type="button" role="radio" aria-checked={value === k}
-          className={value === k ? 'on' : ''} onClick={() => { onChange(k); doubleTap(label + k, onDouble) }}>{l}</button>
-      ))}
-    </div>
-  )
-}
 
 const initial: Inputs = {
-  vehicle: 'motorhome', style: 'mix', heatNeed: 'few', fridge: 'compressor', heating: 'gas',
+  vehicle: 'motorhome', style: 'mix', heatNeed: 'few', fridge: 'compressor', heating: 'little', cooling: 'little', coolNeed: 'none',
   selected: APPLIANCES.filter(a => a.defaultOn).map(a => a.id),
   overrides: {}, solar: 'none', driving: 'some',
 }
@@ -187,6 +173,25 @@ export default function App() {
 
         {step === 2 && (
           <section className="step">
+            <Title text={t.introTitle} />
+            <p className="sub">{t.introSub}</p>
+            <div className="intro">
+              <div className="introcard">
+                <Icon name="campsite" size={56} />
+                <strong>{t.introGrid[0]}</strong>
+                <span>{t.introGrid[1]}</span>
+              </div>
+              <div className="introcard on">
+                <Icon name="offgrid" size={56} />
+                <strong>{t.introOff[0]}</strong>
+                <span>{t.introOff[1]}</span>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {step === 3 && (
+          <section className="step">
             <p className="eyebrow">{t.eyebrow}</p>
             <Title text={t.alwaysTitle} />
             <p className="sub">{t.alwaysSub}</p>
@@ -209,21 +214,26 @@ export default function App() {
           </section>
         )}
 
-        {step === 3 && (
+        {step === 4 && (
           <section className="step">
             <p className="eyebrow">{t.eyebrow}</p>
-            <Title text={t.heatTitle} />
-            <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings}
-              onChange={v => set(v === 'electric' && inp.heating !== 'electric' ? { heating: v, heatNeed: 'none' } : { heating: v })}
-              onDouble={usesBattery(inp.heating) ? undefined : () => go(4)} />
-            {usesBattery(inp.heating) && <>
-              <h3 className="q">{t.heatNeed}</h3>
-              <Rows<HeatNeed> value={inp.heatNeed} prefix="n_" options={t.heatNeeds} onChange={v => set({ heatNeed: v })} onDouble={() => go(4)} />
-            </>}
+            <Title text={t.climateTitle} />
+            {(['heat', 'cool'] as const).map(k => {
+              const rel = k === 'heat' ? 'heating' : 'cooling'
+              const need = k === 'heat' ? 'heatNeed' : 'coolNeed'
+              return (
+                <div key={k} className="climate">
+                  <h3 className="q">{t.relyQ[k]}</h3>
+                  <Rows<Reliance> value={inp[rel]} prefix={k + '_'} options={t.rely[k]} onChange={v => set({ [rel]: v } as Partial<Inputs>)} />
+                  <h3 className="q sub2">{t.howOften}</h3>
+                  <Rows<HeatNeed> value={inp[need]} prefix="n_" options={t.often} onChange={v => set({ [need]: v } as Partial<Inputs>)} />
+                </div>
+              )
+            })}
           </section>
         )}
 
-        {step === 4 && (
+        {step === 5 && (
           <section className="step">
             <p className="eyebrow">{t.eyebrow}</p>
             <Title text={t.dailyTitle} />
@@ -232,7 +242,7 @@ export default function App() {
           </section>
         )}
 
-        {step === 5 && (
+        {step === 6 && (
           <section className="step">
             <p className="eyebrow">{t.eyebrow}</p>
             <Title text={t.heavyTitle} />
@@ -241,25 +251,25 @@ export default function App() {
           </section>
         )}
 
-        {step === 6 && (
+        {step === 7 && (
           <section className="step">
             <Title text={t.chargeTitle} />
             <p className="sub">{t.chargeSub}</p>
             <h3 className="q">{t.solarTitle}</h3>
             <Rows<SolarChoice> value={inp.solar} prefix="s_" cols={5} options={t.solars} onChange={v => set({ solar: v })} />
             <h3 className="q">{t.driveTitle}</h3>
-            <Rows<Driving> value={inp.driving} prefix="d_" options={t.drives} onChange={v => set({ driving: v })} onDouble={() => go(7)} />
+            <Rows<Driving> value={inp.driving} prefix="d_" options={t.drives} onChange={v => set({ driving: v })} onDouble={() => go(8)} />
             <p className="hint below">{t.driveHint}</p>
           </section>
         )}
 
-        {step === 7 && <ResultView res={res} inp={inp} set={set} />}
+        {step === 8 && <ResultView res={res} inp={inp} set={set} />}
       </main>
 
       <footer className="navbar"><div className="wrap">
         {step > 0 ? <button type="button" className="btn ghost" onClick={() => go(step - 1)}>{t.back}</button> : <span />}
-        {step < 7
-          ? <button type="button" className="btn primary" onClick={() => go(step + 1)}>{step === 6 ? t.showAdvice : t.next}</button>
+        {step < 8
+          ? <button type="button" className="btn primary" onClick={() => go(step + 1)}>{step === 7 ? t.showAdvice : t.next}</button>
           : <button type="button" className="btn ghost" onClick={() => { setInp(initial); setSeen(0); go(0) }}>{t.startOver}</button>}
       </div></footer>
     </div>
@@ -349,11 +359,13 @@ const DEALER_URL = 'https://www.super-b.com/find-your-dealer'
 const INFO_MAIL = 'info@super-b.com'
 
 function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp: Inputs; set: (p: Partial<Inputs>) => void }) {
-  // Electric heating off-grid is rare and easy to misread as heating on campsite power:
-  // flag it when it drives the advice, and let people switch it off in What if.
-  const [lastNeed, setLastNeed] = useState<HeatNeed>(inp.heatNeed === 'none' ? 'few' : inp.heatNeed)
-  const electricOn = inp.heating === 'electric' && inp.heatNeed !== 'none'
-  const heatingLeads = electricOn && res.lines[0]?.id === 'heating'
+  // Heating or cooling with a compressor off-grid is rare and easy to misread as use on
+  // campsite power: flag it when it drives the advice, and let people switch it off.
+  const [last, setLast] = useState<{ heatNeed: HeatNeed; coolNeed: HeatNeed }>({
+    heatNeed: inp.heatNeed === 'none' ? 'few' : inp.heatNeed, coolNeed: inp.coolNeed === 'none' ? 'few' : inp.coolNeed })
+  const heavyClimate = (['heating', 'cooling'] as const).filter(id => inp[id] === 'lot')
+  const lead = res.lines[0]?.id
+  const notice = (lead === 'heating' || lead === 'cooling') && inp[lead] === 'lot' ? lead : null
   const heavy = APPLIANCES.filter(a => a.group === 'heavy')
   const top = res.lines.slice(0, 5)
   const max = top[0]?.wh || 1
@@ -365,7 +377,7 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
       <div className="heroText">
         <Title text={res.advice ? t.resultTitle : t.tooBigTitle} v={{ ah: fmt(res.neededAh) }} />
         <p className="sub">{res.advice ? fill(t.resultSub, { daily: fmt(res.dailyWh), days }) : t.tooBigSub}</p>
-        {heatingLeads && <p className="notice">{t.electricNotice}</p>}
+        {notice && <p className="notice">{t.climateNotice[notice]}</p>}
       </div>
 
       {res.advice && !res.careful && (
@@ -403,14 +415,20 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
         <div className="panel">
           <span className="optlabel">{t.whatIfTitle}</span>
           <p className="hint">{t.whatIfSub}</p>
-          {inp.heating === 'electric' && (
-            <label className="switch">
-              <span>{t.electricOffgrid}</span>
-              <input type="checkbox" checked={electricOn}
-                onChange={e => { if (!e.target.checked) setLastNeed(inp.heatNeed); set({ heatNeed: e.target.checked ? lastNeed : 'none' }) }} />
-              <i aria-hidden="true" />
-            </label>
-          )}
+          {heavyClimate.map(id => {
+            const need = id === 'heating' ? 'heatNeed' : 'coolNeed'
+            return (
+              <label key={id} className="switch">
+                <span>{t.climateSwitch[id]}</span>
+                <input type="checkbox" checked={inp[need] !== 'none'}
+                  onChange={e => {
+                    if (!e.target.checked) setLast({ ...last, [need]: inp[need] })
+                    set({ [need]: e.target.checked ? last[need] : 'none' } as Partial<Inputs>)
+                  }} />
+                <i aria-hidden="true" />
+              </label>
+            )
+          })}
           {heavy.map(a => (
             <label key={a.id} className="switch">
               <span>{t.appliances[a.id]}</span>
