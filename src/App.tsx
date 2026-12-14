@@ -280,50 +280,39 @@ function Adjust({ watts, hours, heavy, custom, onChange, onReset, onDone }: {
 
 const optName = (o: Option) => (o.count > 1 ? `${o.count}x ` : '') + o.battery.name
 
-function Product({ o, need, label }: { o: Option; need: number; label: string }) {
-  const b = o.battery
-  const total = b.ah * o.count
-  const spare = fill(t.worryFreeNote, { ah: fmt(Math.max(0, total - need)) })
-  return (
-    <div className="product primary">
-      <div className="pimg"><img src={b.image} alt={optName(o)} /></div>
-      <div className="pbody">
-        <span className="plabel">{label}</span>
-        <strong className="pname">{optLabel(o)}</strong>
-        <span className="ptag">{o.count > 1 ? fill(t.inTotal, { ah: fmt(total) }) + ', ' + spare : spare}</span>
-        <a className="btn ghost" href={b.url} target="_blank" rel="noopener">{t.viewProduct}</a>
-      </div>
-    </div>
-  )
-}
-
 const optAh = (o: Option) => o.battery.ah * o.count
+// Name on the card. The Ah figure sits right below it, so a single battery only needs its family name
 const optLabel = (o: Option) => {
   const b = o.battery
   const fam = b.name.split(' ')[0]
-  return (o.count > 1 ? `${o.count}x ` : '') + (b.id === 'sduo' ? `${fam} Duo 460 Ah` : `${fam} ${b.ah} Ah`)
+  if (b.id === 'sduo') return (o.count > 1 ? `${o.count}x ` : '') + `${fam} Duo`
+  return o.count > 1 ? `${o.count}x ${fam} ${b.ah} Ah` : fam
 }
 
 // One of the two close-call options: what it gives you, measured against what you need
-function Option({ o, need, max, label, note, sub, primary }: {
-  o: Option; need: number; max: number; label: string; note: string; sub: string; primary?: boolean
+function Option({ o, need, max, label, note, sub, primary, wide }: {
+  o: Option; need: number; max: number; label: string; note: string; sub?: string; primary?: boolean; wide?: boolean
 }) {
   const ah = optAh(o)
   const scale = Math.max(max, need) * 1.04
+  const pos = need / scale
+  const img = <div className="optimg"><img src={o.battery.image} alt={optName(o)} /></div>
+  const name = <strong className="optname">{optLabel(o)}</strong>
+  const rest = <>
+    <div className="optfig"><strong>{fmt(ah)} Ah</strong><span>{note}</span></div>
+    <div className="meter" aria-hidden="true">
+      <div className="mfill" style={{ width: `${Math.min(ah / scale, 1) * 100}%` }} />
+      <div className={'mneed' + (pos > .8 ? ' r' : pos < .2 ? ' l' : '')} style={{ left: `${pos * 100}%` }}><span>{fill(t.needMark, { ah: fmt(need) })}</span></div>
+    </div>
+    {sub && <p className="psub">{sub}</p>}
+    <a className="btn ghost" href={o.battery.url} target="_blank" rel="noopener">{t.viewProduct}</a>
+  </>
   return (
-    <div className={'opt' + (primary ? ' primary' : '')}>
+    <div className={'opt' + (primary ? ' primary' : '') + (wide ? ' wide' : '')}>
       <span className="optlabel">{label}</span>
-      <div className="opthead">
-        <div className="optimg"><img src={o.battery.image} alt={optName(o)} /></div>
-        <strong className="optname">{optLabel(o)}</strong>
-      </div>
-      <div className="optfig"><strong>{fmt(ah)} Ah</strong><span>{note}</span></div>
-      <div className="meter" aria-hidden="true">
-        <div className="mfill" style={{ width: `${Math.min(ah / scale, 1) * 100}%` }} />
-        <div className={'mneed' + (need / scale > .8 ? ' r' : need / scale < .2 ? ' l' : '')} style={{ left: `${need / scale * 100}%` }}><span>{fill(t.needMark, { ah: fmt(need) })}</span></div>
-      </div>
-      <p className="psub">{sub}</p>
-      <a className="btn ghost" href={o.battery.url} target="_blank" rel="noopener">{t.viewProduct}</a>
+      {wide
+        ? <div className="widegrid">{img}<div className="optinfo">{name}{rest}</div></div>
+        : <><div className="opthead">{img}{name}</div>{rest}</>}
     </div>
   )
 }
@@ -333,23 +322,22 @@ const INFO_MAIL = 'info@super-b.com'
 
 function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp: Inputs; set: (p: Partial<Inputs>) => void }) {
   const heavy = APPLIANCES.filter(a => a.group === 'heavy')
-  const top = res.lines.slice(0, 3)
+  const top = res.lines.slice(0, 5)
   const max = top[0]?.wh || 1
   const label = (id: string) => t.lines[id] ?? t.appliances[id] ?? id
   const days = res.days === 1 ? t.day : fill(t.daysN, { n: res.days })
 
   return (
     <section className="step result">
-      <div className={'hero' + (res.careful || !res.advice ? ' solo' : '')}>
-        <div className="heroText">
-          <Title text={res.advice ? t.resultTitle : t.tooBigTitle} v={{ ah: fmt(res.neededAh) }} />
-          <p className="sub">{res.advice ? fill(t.resultSub, { daily: fmt(res.dailyWh), days }) : t.tooBigSub}</p>
-        </div>
-        {res.advice && !res.careful && (
-          <Product o={res.advice} need={res.neededAh} label={t.ourAdvice} />
-        )}
+      <div className="heroText">
+        <Title text={res.advice ? t.resultTitle : t.tooBigTitle} v={{ ah: fmt(res.neededAh) }} />
+        <p className="sub">{res.advice ? fill(t.resultSub, { daily: fmt(res.dailyWh), days }) : t.tooBigSub}</p>
       </div>
 
+      {res.advice && !res.careful && (
+        <Option o={res.advice} need={res.neededAh} max={optAh(res.advice)} label={t.ourAdvice} wide primary
+          note={fill(t.worryFreeNote, { ah: fmt(Math.max(0, optAh(res.advice) - res.neededAh)) })} />
+      )}
       {res.advice && res.careful && (
         <div className="choice">
           <Option o={res.careful.option} need={res.neededAh} max={optAh(res.advice)} label={t.careful}
@@ -359,15 +347,18 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
         </div>
       )}
 
-      <div className="facts">
-        <div><span>{t.usePerDay}</span><strong>{fmt(res.dailyWh)} Wh</strong></div>
-        <div><span>{t.chargePerDay}</span><strong>{fmt(res.chargeWh)} Wh</strong></div>
-        <div><span>{t.daysWithout}</span><strong>{res.days}</strong></div>
+      <div className="panel">
+        <span className="optlabel">{t.dayTitle}</span>
+        <div className="facts">
+          <div><span>{t.usePerDay}</span><strong>{fmt(res.dailyWh)} Wh</strong></div>
+          <div><span>{t.chargePerDay}</span><strong>{fmt(res.chargeWh)} Wh</strong></div>
+          <div><span>{t.daysWithout}</span><strong>{res.days}</strong></div>
+        </div>
       </div>
 
       <div className="cols">
-        <div className="block">
-          <H2 text={t.weighsTitle} />
+        <div className="panel">
+          <span className="optlabel">{t.weighsTitle}</span>
           {top.map(l => (
             <div key={l.id} className="barrow">
               <div className="barhead"><span>{label(l.id)}</span><span>{fmt(l.wh)} Wh</span></div>
@@ -375,25 +366,23 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
             </div>
           ))}
         </div>
-        {(
-          <div className="block">
-            <H2 text={t.whatIfTitle} />
-            <p className="hint">{t.whatIfSub}</p>
-            {heavy.map(a => (
-              <label key={a.id} className="switch">
-                <span>{t.appliances[a.id]}</span>
-                <input type="checkbox" checked={inp.selected.includes(a.id)}
-                  onChange={e => set({ selected: e.target.checked ? [...inp.selected, a.id] : inp.selected.filter(x => x !== a.id) })} />
-                <i aria-hidden="true" />
-              </label>
-            ))}
-          </div>
-        )}
+        <div className="panel">
+          <span className="optlabel">{t.whatIfTitle}</span>
+          <p className="hint">{t.whatIfSub}</p>
+          {heavy.map(a => (
+            <label key={a.id} className="switch">
+              <span>{t.appliances[a.id]}</span>
+              <input type="checkbox" checked={inp.selected.includes(a.id)}
+                onChange={e => set({ selected: e.target.checked ? [...inp.selected, a.id] : inp.selected.filter(x => x !== a.id) })} />
+              <i aria-hidden="true" />
+            </label>
+          ))}
+        </div>
       </div>
 
       <p className="disclaimer">{t.disclaimer}</p>
 
-      <div className="dealer">
+      <div className="panel dealer">
         <H2 text={t.dealerTitle} />
         <p className="hint">{t.dealerSub}</p>
         <div className="cta">
@@ -401,7 +390,6 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
           <p>{t.questions} <a href={`mailto:${INFO_MAIL}`}>{INFO_MAIL}</a></p>
         </div>
       </div>
-
     </section>
   )
 }
