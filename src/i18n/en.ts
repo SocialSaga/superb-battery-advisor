@@ -58,7 +58,7 @@ export const en = {
   notInSeason: 'Not used in cooler weather',
   appliances: {
     freezer: 'Freezer',
-    router: 'Wi-Fi or 4G router',
+    router: '4G router',
     inverter: 'Inverter left on',
     lights: 'Lighting',
     pump: 'Water pump',

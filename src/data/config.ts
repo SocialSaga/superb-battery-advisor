@@ -66,6 +66,7 @@ export interface Appliance {
 export const APPLIANCES: Appliance[] = [
   // Always on: average draw over 24 hours
   { id: 'freezer', group: 'always', watts: 12, hours: [24, 24, 24], ac: false, defaultOn: false },
+  { id: 'starlink', group: 'always', watts: 25, hours: [12, 12, 12], ac: false, defaultOn: false }, // Mini; many switch it off at night, so 12 h by default
   { id: 'router', group: 'always', watts: 8, hours: [24, 24, 24], ac: false, defaultOn: false },
   { id: 'inverter', group: 'always', watts: 12, hours: [24, 24, 24], ac: false, defaultOn: false }, // idle draw when left on
   { id: 'lights', group: 'daily', watts: 20, hours: [2, 4, 6], ac: false, defaultOn: true },
@@ -74,7 +75,6 @@ export const APPLIANCES: Appliance[] = [
   { id: 'laptop', group: 'daily', watts: 60, hours: [3, 3, 3], ac: false, defaultOn: false },
   { id: 'tv', group: 'daily', watts: 30, hours: [2, 2, 3], ac: false, defaultOn: false },
   { id: 'fan', group: 'daily', watts: 20, hours: [6, 3, 2], ac: false, defaultOn: false },
-  { id: 'starlink', group: 'daily', watts: 30, hours: [6, 6, 6], ac: false, defaultOn: false },
   { id: 'coffee', group: 'heavy', watts: 1260, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1260, defaultOn: false },
   { id: 'kettle', group: 'heavy', watts: 1500, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1500, defaultOn: false },
   { id: 'microwave', group: 'heavy', watts: 1200, hours: [0.15, 0.15, 0.15], ac: true, peakW: 1200, defaultOn: false },
