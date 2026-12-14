@@ -76,6 +76,8 @@ export const APPLIANCES: Appliance[] = [
 export const HEATING = {
   gas: { watts: 14, hours: [0, 6, 14] as BySeason },
   diesel: { watts: 25, hours: [0, 6, 14] as BySeason },
+  // Electric heating runs on shore power; on the battery it would empty it within hours
+  electric: { watts: 0, hours: [0, 0, 0] as BySeason },
   none: { watts: 0, hours: [0, 0, 0] as BySeason },
 }
 export type Heating = keyof typeof HEATING
