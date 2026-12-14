@@ -81,7 +81,7 @@ export const en = {
   daysN: '{n} days',
   ourAdvice: 'Our advice',
   taglines: { Epsilon: 'The base of our range', Sigma: 'High capacity, flexible to install' },
-  careful: 'Careful',
+  careful: 'Close fit',
   carefulNote: '{pct}% of what you need',
   carefulSub: 'Enough if you use a little less or charge a bit more often.',
   worryFreeNote: '{ah} Ah to spare',

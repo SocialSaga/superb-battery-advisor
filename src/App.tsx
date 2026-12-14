@@ -279,12 +279,10 @@ function Option({ o, need, max, label, note, sub, primary }: {
   const scale = Math.max(max, need) * 1.04
   return (
     <div className={'opt' + (primary ? ' primary' : '')}>
+      <span className="optlabel">{label}</span>
       <div className="opthead">
         <div className="optimg"><img src={o.battery.image} alt={optName(o)} /></div>
-        <div>
-          <span className="plabel">{label}</span>
-          <strong className="optname">{optLabel(o)}</strong>
-        </div>
+        <strong className="optname">{optLabel(o)}</strong>
       </div>
       <div className="optfig"><strong>{fmt(ah)} Ah</strong><span>{note}</span></div>
       <div className="meter" aria-hidden="true">
@@ -334,7 +332,7 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
       {res.advice && res.careful && (
         <div className="choice">
           <Option o={res.careful.option} need={res.neededAh} max={optAh(res.advice)} label={t.careful}
-            note={fill(t.carefulNote, { pct: Math.round(optAh(res.careful.option) / res.neededAh * 100) })} sub={t.carefulSub} />
+            note={fill(t.carefulNote, { pct: Math.min(99, Math.floor(optAh(res.careful.option) / res.neededAh * 100)) })} sub={t.carefulSub} />
           <Option o={res.advice} need={res.neededAh} max={optAh(res.advice)} label={t.worryFree}
             note={fill(t.worryFreeNote, { ah: fmt(optAh(res.advice) - res.neededAh) })} sub={t.worryFreeSub} primary />
         </div>

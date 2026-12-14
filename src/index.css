@@ -147,12 +147,14 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .chip { border: 1px solid var(--line-strong); border-radius: var(--r); padding: 3px 12px; font-size: 17px; font-weight: 400; white-space: nowrap; }
 .psub { margin: 6px 0 4px; color: var(--muted); font-weight: 300; font-size: 18px; line-height: 1.35; max-width: 34ch; }
 .pbody .btn { margin-top: 14px; }
-.choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; margin-top: 24px; }
-.opt { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; align-items: flex-start; }
-.opt.primary { border-top-color: var(--orange); }
+.choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.opt { border: 1px solid var(--line); border-radius: var(--r); background: var(--raise); padding: 22px 26px 26px; display: flex; flex-direction: column; align-items: flex-start; }
+.opt.primary { border-color: rgba(240, 89, 33, .55); }
+.optlabel { font-weight: 500; text-transform: uppercase; letter-spacing: .12em; font-size: 14px; color: var(--muted); padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); width: 100%; }
+.opt.primary .optlabel { color: var(--orange-ink); }
 .opthead { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; width: 100%; }
 .optimg img { width: 100%; height: auto; display: block; }
-.optname { display: block; font-weight: 400; font-size: 26px; line-height: 1.15; margin-top: 4px; }
+.optname { display: block; font-weight: 400; font-size: 26px; line-height: 1.15; }
 .optfig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 22px; }
 .optfig strong { font-weight: 300; font-size: clamp(44px, 5vw, 60px); line-height: 1; white-space: nowrap; }
 .optfig span { color: var(--muted); font-weight: 400; font-size: 19px; }
@@ -238,6 +240,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
   .fields { grid-template-columns: 1fr; }
   .product { grid-template-columns: 1fr; }
   .opthead { grid-template-columns: 110px minmax(0, 1fr); }
+  .opt { padding: 18px 18px 22px; }
   .pimg { max-width: 360px; }
   .facts { gap: 0 14px; }
   .facts span { font-size: 15px; }
