@@ -115,18 +115,8 @@ export const en = {
   disclaimer:
     'This advice is an estimate based on average use of common appliances. Your real use can differ. A Super B dealer can check your situation.',
 
-  contactTitle: 'Questions about *your setup*?',
-  contactSub: 'Leave your details and Super B will get in touch. Your answers are sent along.',
-  name: 'Name',
-  email: 'Email',
-  country: 'Country',
-  message: 'Message (optional)',
-  consent: 'Super B may use my details to contact me about this advice.',
-  send: 'Send',
-  sent: 'Thanks, Super B will be in touch.',
-  previewNote: 'Preview: the form does not send anything yet.',
-  select: 'Select',
-  countries: ['Netherlands', 'Germany', 'Belgium', 'France', 'United Kingdom', 'Austria', 'Switzerland', 'Other'],
+  findDealer: 'Find your dealer',
+  questions: 'Questions? Email us at',
 }
 
 export type Strings = typeof en

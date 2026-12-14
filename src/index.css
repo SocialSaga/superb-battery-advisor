@@ -227,6 +227,11 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .contact .btn { justify-self: start; }
 .sent { font-weight: 300; font-size: 24px; }
 
+/* main call to action */
+.cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 28px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.cta p { margin: 0; color: var(--muted); font-weight: 300; font-size: 18px; }
+.cta p a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--orange); }
+
 /* buttons + nav */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px;

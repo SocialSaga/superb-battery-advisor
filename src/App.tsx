@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type FormEvent } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { en as t } from './i18n/en'
 import { Icon } from './components/Icons'
 import logo from './assets/logo-white.png'
@@ -291,7 +291,7 @@ function Product({ o, need, label }: { o: Option; need: number; label: string })
         <span className="plabel">{label}</span>
         <strong className="pname">{optLabel(o)}</strong>
         <span className="ptag">{o.count > 1 ? fill(t.inTotal, { ah: fmt(total) }) + ', ' + spare : spare}</span>
-        <a className="btn primary" href={b.url} target="_blank" rel="noopener">{t.viewProduct}</a>
+        <a className="btn ghost" href={b.url} target="_blank" rel="noopener">{t.viewProduct}</a>
       </div>
     </div>
   )
@@ -323,32 +323,20 @@ function Option({ o, need, max, label, note, sub, primary }: {
         <div className={'mneed' + (need / scale > .8 ? ' r' : need / scale < .2 ? ' l' : '')} style={{ left: `${need / scale * 100}%` }}><span>{fill(t.needMark, { ah: fmt(need) })}</span></div>
       </div>
       <p className="psub">{sub}</p>
-      <a className={'btn ' + (primary ? 'primary' : 'ghost')} href={o.battery.url} target="_blank" rel="noopener">{t.viewProduct}</a>
+      <a className="btn ghost" href={o.battery.url} target="_blank" rel="noopener">{t.viewProduct}</a>
     </div>
   )
 }
 
+const DEALER_URL = 'https://www.super-b.com/find-your-dealer'
+const INFO_MAIL = 'info@super-b.com'
+
 function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp: Inputs; set: (p: Partial<Inputs>) => void }) {
-  const [sent, setSent] = useState(false)
-  const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined
   const heavy = APPLIANCES.filter(a => a.group === 'heavy')
   const top = res.lines.slice(0, 3)
   const max = top[0]?.wh || 1
   const label = (id: string) => t.lines[id] ?? t.appliances[id] ?? id
   const days = res.days === 1 ? t.day : fill(t.daysN, { n: res.days })
-
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const data = Object.fromEntries(new FormData(e.currentTarget))
-    const payload = {
-      ...data, inputs: inp,
-      result: { neededAh: Math.round(res.neededAh), advice: res.advice && optName(res.advice), careful: res.careful && optName(res.careful.option) },
-    }
-    if (endpoint) {
-      try { await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }) } catch { /* shown as sent; retry handled server side */ }
-    }
-    setSent(true)
-  }
 
   return (
     <section className="step result">
@@ -370,6 +358,11 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
             note={fill(t.worryFreeNote, { ah: fmt(optAh(res.advice) - res.neededAh) })} sub={t.worryFreeSub} primary />
         </div>
       )}
+
+      <div className="cta">
+        <a className="btn primary" href={DEALER_URL} target="_blank" rel="noopener">{t.findDealer}</a>
+        <p>{t.questions} <a href={`mailto:${INFO_MAIL}`}>{INFO_MAIL}</a></p>
+      </div>
 
       <div className="facts">
         <div><span>{t.usePerDay}</span><strong>{fmt(res.dailyWh)} Wh</strong></div>
@@ -405,28 +398,6 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
 
       <p className="disclaimer">{t.disclaimer}</p>
 
-      <div className="contact">
-        <H2 text={t.contactTitle} />
-        <p className="hint">{t.contactSub}</p>
-        {sent ? <p className="sent">{t.sent}</p> : (
-          <form onSubmit={submit}>
-            <div className="fields">
-              <label>{t.name}<input name="name" required autoComplete="name" /></label>
-              <label>{t.email}<input name="email" type="email" required autoComplete="email" /></label>
-              <label>{t.country}
-                <select name="country" defaultValue="">
-                  <option value="" disabled>{t.select}</option>
-                  {t.countries.map(c => <option key={c}>{c}</option>)}
-                </select>
-              </label>
-              <label className="wide">{t.message}<textarea name="message" rows={3} /></label>
-            </div>
-            <label className="consent"><input type="checkbox" name="consent" required />{t.consent}</label>
-            <button className="btn primary" type="submit">{t.send}</button>
-            {!endpoint && <p className="hint small">{t.previewNote}</p>}
-          </form>
-        )}
-      </div>
     </section>
   )
 }
