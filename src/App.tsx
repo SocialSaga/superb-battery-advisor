@@ -156,7 +156,10 @@ export default function App() {
             <h3 className="q first">{t.fridge}</h3>
             <Rows<Fridge> value={inp.fridge} prefix="f_" options={t.fridges} onChange={v => set({ fridge: v })} />
             <h3 className="q">{t.heating}</h3>
-            <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set({ heating: v })} />
+            <Rows<Heating> value={inp.heating} prefix="h_" onChange={v => set({ heating: v })}
+              options={inp.season === 'summer'
+                ? { ...t.heatings, gas: [t.heatings.gas[0], t.notInSummer], diesel: [t.heatings.diesel[0], t.notInSummer] }
+                : t.heatings} />
           </section>
         )}
 

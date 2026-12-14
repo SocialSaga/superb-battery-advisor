@@ -55,6 +55,7 @@ export const en = {
   perDay: 'a day',
   tally: 'From your battery',
   notInSeason: 'Not used in this season',
+  notInSummer: 'Not needed in summer',
   appliances: {
     lights: 'Lighting',
     pump: 'Water pump',
