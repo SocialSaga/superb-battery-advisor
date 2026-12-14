@@ -19,8 +19,20 @@ The numbers and rules come from the sheet "Super B battery configurator - basis"
 - `npm run build`: production build for Vercel (`dist/`)
 - `npx vite build --mode single`: one self-contained HTML file for previews (`dist-single/`)
 
+## Deploy (Vercel)
+
+Static Vite site, no server or environment variables needed.
+
+- Framework preset: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+- Every push to `main` deploys to production; other branches get a preview URL.
+
 ## Before going live
 
-- Check product links for Epsilon 120Ah, Sigma 460Ah and Sigma Duo in `config.ts`
-- Set `VITE_CONTACT_ENDPOINT` to where the contact form posts (form, CRM or a Vercel function that mails Super B)
-- Analytics: still to decide
+- Super B to approve the calculation values and sources in `config.ts`
+- Confirm info@super-b.com as contact address
+- Epsilon 12V120Ah has no product page yet; the link points to the Epsilon range page
+- Sigma 460Ah and Sigma Duo are still "Coming soon" on super-b.com
+- Analytics: still to decide (Vercel Web Analytics works without cookies)
+- Custom domain (e.g. advisor.super-b.com): add it in Vercel, Super B adds the DNS record
