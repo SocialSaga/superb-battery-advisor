@@ -43,7 +43,7 @@ export const SOLAR_WP: Record<SolarChoice, number> = {
 type BySeason = [number, number, number] // summer, spring-autumn, winter
 
 export const VEHICLES: Record<Vehicle, { fridgeWh: BySeason; lightsW: number; standbyW: number }> = {
-  van: { fridgeWh: [567, 343, 343], lightsW: 15, standbyW: 3.2 },
+  van: { fridgeWh: [567, 337, 337], lightsW: 15, standbyW: 3.2 }, // same as motorhome, so a bigger vehicle never needs less
   motorhome: { fridgeWh: [565, 337, 337], lightsW: 20, standbyW: 3.2 },
   large: { fridgeWh: [820, 560, 560], lightsW: 35, standbyW: 6 },
 }

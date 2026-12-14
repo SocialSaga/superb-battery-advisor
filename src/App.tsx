@@ -116,7 +116,7 @@ export default function App() {
               <Icon name={a.id} size={40} />
               <strong>{t.appliances[a.id]}</strong>
               <span className="meta">{group === 'always' ? fill(t.aboutWh, { wh: fmt(use.watts * 24) })
-                : use.hours > 0 ? `${fmt(use.watts)} W · ${use.hours} h ${t.perDay}` : t.notInSeason}{custom ? ' *' : ''}</span>
+                : use.hours > 0 ? `${fmt(use.watts)} W · ${dur(use.hours)} ${t.perDay}` : t.notUsed}{custom ? ' *' : ''}</span>
             </button>
             {on && (editing === a.id
               ? <Adjust watts={use.watts} hours={use.hours} heavy={group === 'heavy'} allDay={group === 'always'}
@@ -266,6 +266,9 @@ export default function App() {
   )
 }
 
+// Durations under an hour read better in minutes: 0.1 h becomes 6 min
+const dur = (h: number) => h < 1 ? `${Math.round(h * 60)} min` : `${h.toLocaleString('en-GB')} h`
+
 function Stepper({ label, value, unit, step, min, max, onChange }: {
   label: string; value: number; unit: string; step: number; min: number; max: number; onChange: (v: number) => void
 }) {
@@ -275,7 +278,7 @@ function Stepper({ label, value, unit, step, min, max, onChange }: {
       <span className="slbl">{label}</span>
       <div className="sctl">
         <button type="button" aria-label={`${label} -`} onClick={() => onChange(clamp(value - step))}>−</button>
-        <output>{value.toLocaleString('en-GB')} {unit}</output>
+        <output>{unit === 'h' ? dur(value) : `${value.toLocaleString('en-GB')} ${unit}`}</output>
         <button type="button" aria-label={`${label} +`} onClick={() => onChange(clamp(value + step))}>+</button>
       </div>
     </div>
