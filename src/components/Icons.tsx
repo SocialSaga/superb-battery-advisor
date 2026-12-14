@@ -3,6 +3,9 @@ import type { ReactElement } from 'react'
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
 const paths: Record<string, ReactElement> = {
+  freezer: (<g {...P}><rect x="10" y="8" width="28" height="32" rx="2" /><path d="M10 16h28M24 21v14M18 24l12 8M30 24l-12 8" /></g>),
+  router: (<g {...P}><rect x="8" y="28" width="32" height="10" rx="2" /><path d="M14 33h.5M19 33h.5M16 28l-4-14M32 28l4-14" /><path d="M20 18a6 6 0 0 1 8 0M17 14a10 10 0 0 1 14 0" /></g>),
+  inverter: (<g {...P}><rect x="8" y="10" width="32" height="28" rx="2" /><path d="M14 20h8M18 16v8M26 30c2-4 4-4 6 0s4 4 6 0" /><path d="M8 24h32" /></g>),
   kettle: (<g {...P}><path d="M13 40h22l-2-22H15z" /><path d="M15 18h18M20 18v-4h8v4M33 22h4a4 4 0 0 1 0 8h-3" /></g>),
   microwave: (<g {...P}><rect x="5" y="11" width="38" height="26" rx="2" /><rect x="9" y="15" width="22" height="18" rx="1" /><path d="M37 17v.5M37 22v.5M35 28h4" /></g>),
   ebike: (<g {...P}><circle cx="11" cy="32" r="7" /><circle cx="37" cy="32" r="7" /><path d="M11 32l8-13h12l6 13M19 19l7 13h-15M29 13h5M26 32l5-13" /></g>),

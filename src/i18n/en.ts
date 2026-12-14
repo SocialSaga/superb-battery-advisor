@@ -2,7 +2,7 @@
 // In titles, the part between * * is shown in orange.
 export const en = {
   appName: 'Battery advisor',
-  steps: ['Vehicle', 'Travel', 'Fridge, heating', 'Every day', 'Extras', 'Charging', 'Advice'],
+  steps: ['Vehicle', 'Travel', 'Always on', 'Heating', 'Every day', 'Extras', 'Charging', 'Advice'],
   back: 'Back',
   next: 'Next',
   showAdvice: 'Show my advice',
@@ -24,7 +24,9 @@ export const en = {
     offgrid: ['Mostly free standing', 'Off-grid 3 days in a row or more'],
   },
 
-  alwaysTitle: 'Fridge and *heating*',
+  alwaysTitle: 'What is *always on*?',
+  alwaysMore: 'Anything else that runs day and night?',
+  heatTitle: 'How do you *heat*?',
   dailyTitle: 'What do you use *every day*?',
   heavyTitle: 'Any *extras*?',
   fridge: 'What kind of fridge do you have?',
@@ -55,6 +57,9 @@ export const en = {
   perDay: 'a day',
   notInSeason: 'Not used in cooler weather',
   appliances: {
+    freezer: 'Freezer',
+    router: 'Wi-Fi or 4G router',
+    inverter: 'Inverter left on',
     lights: 'Lighting',
     pump: 'Water pump',
     phones: 'Phones and tablets',

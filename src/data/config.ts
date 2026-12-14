@@ -49,12 +49,13 @@ export const VEHICLES: Record<Vehicle, { fridgeWh: BySeason; lightsW: number; st
 }
 
 export type ApplianceId =
+  | 'freezer' | 'router' | 'inverter'
   | 'lights' | 'pump' | 'phones' | 'laptop' | 'tv' | 'fan' | 'starlink'
   | 'coffee' | 'kettle' | 'microwave' | 'airfryer' | 'induction' | 'hairdryer' | 'ebike' | 'airco'
 
 export interface Appliance {
   id: ApplianceId
-  group: 'daily' | 'heavy'
+  group: 'always' | 'daily' | 'heavy'
   watts: number // vehicle-dependent for lights
   hours: BySeason
   ac: boolean // runs through an inverter
@@ -63,6 +64,10 @@ export interface Appliance {
 }
 
 export const APPLIANCES: Appliance[] = [
+  // Always on: average draw over 24 hours
+  { id: 'freezer', group: 'always', watts: 12, hours: [24, 24, 24], ac: false, defaultOn: false },
+  { id: 'router', group: 'always', watts: 8, hours: [24, 24, 24], ac: false, defaultOn: false },
+  { id: 'inverter', group: 'always', watts: 12, hours: [24, 24, 24], ac: false, defaultOn: false }, // idle draw when left on
   { id: 'lights', group: 'daily', watts: 20, hours: [2, 4, 6], ac: false, defaultOn: true },
   { id: 'pump', group: 'daily', watts: 44, hours: [0.25, 0.25, 0.25], ac: false, defaultOn: true },
   { id: 'phones', group: 'daily', watts: 20, hours: [2, 2, 2], ac: false, defaultOn: true },
