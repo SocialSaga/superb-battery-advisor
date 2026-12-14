@@ -101,6 +101,23 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
 .pair .h3 { margin-top: 0; }
 
+/* option rows (fridge, heating) */
+.rows { display: grid; gap: 10px; }
+.row {
+  display: flex; align-items: center; gap: 16px; text-align: left; min-height: 64px; padding: 10px 18px;
+  background: transparent; border: 1px solid var(--line); border-radius: var(--r); transition: border-color .15s, background .15s;
+}
+.row svg { flex: none; color: var(--muted); }
+.row span { display: grid; }
+.row strong { font-weight: 400; font-size: 20px; line-height: 1.2; }
+.row small { color: var(--muted); font-weight: 300; font-size: 16px; line-height: 1.25; }
+.row:hover { border-color: var(--line-strong); }
+.row.on { border-color: var(--orange); background: var(--raise); }
+.row.on svg { color: var(--orange); }
+.group + .group { margin-top: 64px; }
+.group > .q { margin: 0 0 4px; }
+.group > .h3 { margin-top: 0; }
+
 /* appliance tiles */
 .tiles { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 .tile { border: 1px solid var(--line); border-radius: var(--r); display: flex; flex-direction: column; transition: border-color .15s, background .15s; }
@@ -221,6 +238,10 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .navbar { position: sticky; bottom: 0; background: rgba(11, 24, 30, .92); border-top: 1px solid var(--line); backdrop-filter: blur(8px); }
 .navbar .wrap { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
 .navbar .btn { min-width: 160px; }
+.navbar .wrap { align-items: center; }
+.tally { display: grid; text-align: center; line-height: 1.15; }
+.tally span { color: var(--muted); font-weight: 300; font-size: 15px; }
+.tally strong { font-weight: 300; font-size: 26px; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
@@ -249,4 +270,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
   .tilebtn { padding: 14px 14px 12px; }
   .tilebtn strong { font-size: 19px; }
   .navbar .btn { min-width: 0; flex: 1; }
+  .navbar .wrap { flex-wrap: wrap; }
+  .tally { order: -1; width: 100%; display: flex; justify-content: center; align-items: baseline; gap: 10px; }
+  .tally strong { font-size: 22px; }
 }

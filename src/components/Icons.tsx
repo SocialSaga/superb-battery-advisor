@@ -3,6 +3,13 @@ import type { ReactElement } from 'react'
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
 const paths: Record<string, ReactElement> = {
+  f_compressor: (<g {...P}><rect x="13" y="5" width="22" height="38" rx="2" /><path d="M13 18h22M29 10v4M29 22v5" /><path d="M22 29v10M18 31.5l8 5M26 31.5l-8 5" /></g>),
+  f_absorption: (<g {...P}><rect x="13" y="5" width="22" height="38" rx="2" /><path d="M13 18h22M29 10v4M29 22v5" /><path d="M22 40c-3 0-4.5-2-4.5-4.5 0-3 3-4 3-8 2 1 4 4 4 6 1-1 1-2 1-3 1.5 1.5 1.5 3.5 1.5 5 0 2.5-2 4.5-5 4.5z" /></g>),
+  f_none: (<g {...P}><rect x="13" y="5" width="22" height="38" rx="2" /><path d="M13 18h22M29 10v4M29 22v5" /><path d="M8 44L40 4" /></g>),
+  h_gas: (<g {...P}><path d="M24 43c-7 0-11-5-11-11 0-7 6-10 7-18 4 3 6 7 6 11 2-1 3-3 3-5 4 3 6 8 6 12 0 6-4 11-11 11z" /></g>),
+  h_diesel: (<g {...P}><path d="M24 5c6 9 11 15 11 23a11 11 0 0 1-22 0c0-8 5-14 11-23z" /><path d="M19 30a5 5 0 0 0 5 5" /></g>),
+  h_electric: (<g {...P}><path d="M18 5v9M30 5v9M13 14h22v7a11 11 0 0 1-22 0z" /><path d="M24 32v11" /></g>),
+  h_none: (<g {...P}><circle cx="24" cy="24" r="15" /><path d="M13.5 34.5l21-21" /></g>),
   van: (<g {...P}><path d="M6 33V17a3 3 0 0 1 3-3h20l9 8h3a2 2 0 0 1 2 2v9h-4" /><path d="M6 33h5m9 0h12" /><circle cx="15.5" cy="34" r="4" /><circle cx="36.5" cy="34" r="4" /><path d="M29 14v8h9M11 19h12v5H11z" /></g>),
   motorhome: (<g {...P}><path d="M4 33V12a2 2 0 0 1 2-2h26a2 2 0 0 1 2 2v6h4l6 7v8h-3" /><path d="M4 33h6m9 0h15" /><circle cx="14.5" cy="34" r="4" /><circle cx="38.5" cy="34" r="4" /><path d="M9 16h9v6H9zM23 16h6v17" /><path d="M34 18v7h10" /></g>),
   large: (<g {...P}><path d="M2 33V11a2 2 0 0 1 2-2h36a3 3 0 0 1 3 2l3 9v13h-3" /><path d="M2 33h5m9 0h8m9 0h7" /><circle cx="11.5" cy="34" r="4" /><circle cx="28.5" cy="34" r="4" /><circle cx="38" cy="34" r="0" /><path d="M7 15h8v6H7zM19 15h8v6h-8zM31 15h7v18M38 15h4l2 6h-6" /></g>),

@@ -28,6 +28,22 @@ function H2({ text }: { text: string }) {
   return <h2 className="h2">{marked(text)}</h2>
 }
 
+// Option list with an icon and one line on what it means for the battery
+function Rows<T extends string>({ value, options, onChange, prefix }: {
+  value: T; options: Record<T, string[]>; onChange: (v: T) => void; prefix: string
+}) {
+  return (
+    <div className="rows">
+      {(Object.entries(options) as [T, string[]][]).map(([k, [name, line]]) => (
+        <button key={k} type="button" className={'row' + (value === k ? ' on' : '')} aria-pressed={value === k} onClick={() => onChange(k)}>
+          <Icon name={prefix + k} size={36} />
+          <span><strong>{name}</strong>{line && <small>{line}</small>}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 // Two taps on the same option within a short time count as "choose and continue".
 // Built on click timing so it works with a mouse and on a tablet alike.
 let lastTap: { key: string; t: number } | null = null
@@ -138,25 +154,26 @@ export default function App() {
             <Title text={t.boardTitle} />
             <p className="sub">{t.boardSub}</p>
 
-            <div className="pair">
-              <div>
-                <h3 className="q">{t.fridge}</h3>
-                <Segmented<Fridge> label={t.fridge} value={inp.fridge}
-                  options={Object.entries(t.fridges) as [Fridge, string][]} onChange={v => set({ fridge: v })} />
-                <p className="hint below">{t.fridgeHint}</p>
-              </div>
-              <div>
-                <h3 className="q">{t.heating}</h3>
-                <Segmented<Heating> label={t.heating} value={inp.heating}
-                  options={Object.entries(t.heatings) as [Heating, string][]} onChange={v => set({ heating: v })} />
-                <p className="hint below">{t.heatingHint}</p>
+            <div className="group">
+              <h3 className="h3">{t.alwaysOn}</h3>
+              <p className="hint">{t.alwaysOnSub}</p>
+              <div className="pair">
+                <div>
+                  <h3 className="q">{t.fridge}</h3>
+                  <Rows<Fridge> value={inp.fridge} prefix="f_" options={t.fridges} onChange={v => set({ fridge: v })} />
+                </div>
+                <div>
+                  <h3 className="q">{t.heating}</h3>
+                  <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set({ heating: v })} />
+                </div>
               </div>
             </div>
 
             {(['daily', 'heavy'] as const).map(group => (
               <div key={group} className="group">
                 <h3 className="h3">{group === 'daily' ? t.everyday : t.heavy}</h3>
-                {group === 'heavy' && <p className="hint">{t.heavySub}</p>}
+                {group === 'heavy' && <p className="q">{t.heavyQ}</p>}
+                <p className="hint">{group === 'daily' ? t.everydaySub : t.heavySub}</p>
                 <div className="tiles">
                   {APPLIANCES.filter(a => a.group === group).map(a => {
                     const on = inp.selected.includes(a.id)
@@ -203,6 +220,7 @@ export default function App() {
 
       <footer className="navbar"><div className="wrap">
         {step > 0 ? <button type="button" className="btn ghost" onClick={() => go(step - 1)}>{t.back}</button> : <span />}
+        {step === 2 && <div className="tally" aria-live="polite"><span>{t.tally}</span><strong>{fmt(res.dailyWh)} Wh {t.perDay}</strong></div>}
         {step < 4
           ? <button type="button" className="btn primary" onClick={() => go(step + 1)}>{step === 3 ? t.showAdvice : t.next}</button>
           : <button type="button" className="btn ghost" onClick={() => { setInp(initial); setSeen(0); go(0) }}>{t.startOver}</button>}
