@@ -117,6 +117,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .group + .group { margin-top: 64px; }
 .group > .q { margin: 0 0 4px; }
 .group > .h3 { margin-top: 0; }
+.step > .title + .group { margin-top: 40px; }
 
 /* appliance tiles */
 .tiles { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }

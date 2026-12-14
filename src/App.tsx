@@ -152,11 +152,9 @@ export default function App() {
         {step === 2 && (
           <section className="step">
             <Title text={t.boardTitle} />
-            <p className="sub">{t.boardSub}</p>
 
             <div className="group">
               <h3 className="h3">{t.alwaysOn}</h3>
-              <p className="hint">{t.alwaysOnSub}</p>
               <div className="pair">
                 <div>
                   <h3 className="q">{t.fridge}</h3>
@@ -172,7 +170,6 @@ export default function App() {
             {(['daily', 'heavy'] as const).map(group => (
               <div key={group} className="group">
                 <h3 className="h3">{group === 'daily' ? t.everyday : t.heavy}</h3>
-                {group === 'heavy' && <p className="q">{t.heavyQ}</p>}
                 <p className="hint">{group === 'daily' ? t.everydaySub : t.heavySub}</p>
                 <div className="tiles">
                   {APPLIANCES.filter(a => a.group === group).map(a => {

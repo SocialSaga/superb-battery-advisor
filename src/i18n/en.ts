@@ -27,9 +27,7 @@ export const en = {
   seasons: { summer: 'Summer', shoulder: 'Spring to autumn', winter: 'All year, winter too' },
 
   boardTitle: 'What runs on your *battery*?',
-  boardSub: 'Only count what you use when you are not plugged in. On shore power, the grid takes over.',
   alwaysOn: 'Always on',
-  alwaysOnSub: 'These run day and night, so they weigh the most.',
   fridge: 'What kind of fridge do you have?',
   fridges: {
     compressor: ['Compressor', 'Runs on your battery, day and night'],
@@ -44,10 +42,9 @@ export const en = {
     none: ['No heating', ''],
   },
   everyday: 'Every day',
-  everydaySub: 'The usual ones are already ticked. Each has an average use you can change.',
+  everydaySub: 'The usual ones are already ticked.',
   heavy: '230 V appliances',
-  heavyQ: 'Which of these do you also use without shore power?',
-  heavySub: 'They run on the battery through an inverter. Leave them off if you only use them on a hookup.',
+  heavySub: 'Only tick these if you also use them on the battery, through an inverter.',
   yes: 'Yes',
   no: 'No',
   adjust: 'I know my exact use',
