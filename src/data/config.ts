@@ -64,13 +64,13 @@ export const APPLIANCES: Appliance[] = [
   { id: 'phones', group: 'daily', watts: 20, hours: [2, 2, 2], ac: false, defaultOn: true },
   { id: 'laptop', group: 'daily', watts: 60, hours: [3, 3, 3], ac: false, defaultOn: false },
   { id: 'tv', group: 'daily', watts: 30, hours: [2, 2, 3], ac: false, defaultOn: false },
-  { id: 'fan', group: 'daily', watts: 20, hours: [6, 2, 0], ac: false, defaultOn: false },
+  { id: 'fan', group: 'daily', watts: 20, hours: [6, 3, 2], ac: false, defaultOn: false },
   { id: 'starlink', group: 'daily', watts: 30, hours: [6, 6, 6], ac: false, defaultOn: false },
   { id: 'coffee', group: 'heavy', watts: 1260, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1260, defaultOn: false },
   { id: 'airfryer', group: 'heavy', watts: 1400, hours: [0.33, 0.33, 0.33], ac: true, peakW: 1400, defaultOn: false },
   { id: 'induction', group: 'heavy', watts: 900, hours: [0.5, 0.5, 0.5], ac: true, peakW: 2000, defaultOn: false },
   { id: 'hairdryer', group: 'heavy', watts: 1000, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1000, defaultOn: false },
-  { id: 'airco', group: 'heavy', watts: 1000, hours: [3, 0, 0], ac: true, peakW: 1000, defaultOn: false },
+  { id: 'airco', group: 'heavy', watts: 1000, hours: [3, 3, 3], ac: true, peakW: 1000, defaultOn: false },
 ]
 
 export const HEATING = {
