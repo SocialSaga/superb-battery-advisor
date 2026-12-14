@@ -359,11 +359,6 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
         </div>
       )}
 
-      <div className="cta">
-        <a className="btn primary" href={DEALER_URL} target="_blank" rel="noopener">{t.findDealer}</a>
-        <p>{t.questions} <a href={`mailto:${INFO_MAIL}`}>{INFO_MAIL}</a></p>
-      </div>
-
       <div className="facts">
         <div><span>{t.usePerDay}</span><strong>{fmt(res.dailyWh)} Wh</strong></div>
         <div><span>{t.chargePerDay}</span><strong>{fmt(res.chargeWh)} Wh</strong></div>
@@ -397,6 +392,15 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
       </div>
 
       <p className="disclaimer">{t.disclaimer}</p>
+
+      <div className="dealer">
+        <H2 text={t.dealerTitle} />
+        <p className="hint">{t.dealerSub}</p>
+        <div className="cta">
+          <a className="btn primary" href={DEALER_URL} target="_blank" rel="noopener">{t.findDealer}</a>
+          <p>{t.questions} <a href={`mailto:${INFO_MAIL}`}>{INFO_MAIL}</a></p>
+        </div>
+      </div>
 
     </section>
   )

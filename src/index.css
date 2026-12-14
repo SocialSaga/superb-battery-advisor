@@ -228,7 +228,9 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .sent { font-weight: 300; font-size: 24px; }
 
 /* main call to action */
-.cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 28px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.dealer { margin-top: 24px; border-top: 1px solid var(--line); }
+.dealer .hint { max-width: 60ch; font-size: 19px; }
+.cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 28px; margin-top: 26px; }
 .cta p { margin: 0; color: var(--muted); font-weight: 300; font-size: 18px; }
 .cta p a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--orange); }
 

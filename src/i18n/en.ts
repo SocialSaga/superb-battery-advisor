@@ -113,8 +113,10 @@ export const en = {
   chargePerDay: 'Charging per day',
   daysWithout: 'Days without charging',
   disclaimer:
-    'This advice is an estimate based on average use of common appliances. Your real use can differ. A Super B dealer can check your situation.',
+    'This advice is an estimate based on average use of common appliances. Your real use can differ.',
 
+  dealerTitle: 'Make the *right choice*',
+  dealerSub: 'This advice is a good place to start. Your local Super B dealer can look at your vehicle and the way you travel with you, and help you choose and install the battery that fits.',
   findDealer: 'Find your dealer',
   questions: 'Questions? Email us at',
 }
