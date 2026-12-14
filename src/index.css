@@ -194,7 +194,8 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .result .sub { margin-bottom: 0; }
 .panel { padding: 0; }
 .result > .panel, .result > .cols, .result > .dealer { margin-top: 64px; }
-.result > .disclaimer { margin-top: 40px; }
+.notice { margin: 20px 0 0; padding: 12px 18px; border-left: 2px solid var(--orange); background: var(--raise); max-width: 64ch; font-weight: 300; font-size: 18px; color: var(--ink); }
+.disclaimer { margin-top: 40px; }
 .panel .optlabel { display: block; }
 .panel .hint { margin: 0 0 8px; }
 .opt.wide { display: block; }

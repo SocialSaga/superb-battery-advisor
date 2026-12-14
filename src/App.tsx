@@ -346,6 +346,11 @@ const DEALER_URL = 'https://www.super-b.com/find-your-dealer'
 const INFO_MAIL = 'info@super-b.com'
 
 function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp: Inputs; set: (p: Partial<Inputs>) => void }) {
+  // Electric heating off-grid is rare and easy to misread as heating on campsite power:
+  // flag it when it drives the advice, and let people switch it off in What if.
+  const [lastNeed, setLastNeed] = useState<HeatNeed>(inp.heatNeed === 'none' ? 'few' : inp.heatNeed)
+  const electricOn = inp.heating === 'electric' && inp.heatNeed !== 'none'
+  const heatingLeads = electricOn && res.lines[0]?.id === 'heating'
   const heavy = APPLIANCES.filter(a => a.group === 'heavy')
   const top = res.lines.slice(0, 5)
   const max = top[0]?.wh || 1
@@ -357,6 +362,7 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
       <div className="heroText">
         <Title text={res.advice ? t.resultTitle : t.tooBigTitle} v={{ ah: fmt(res.neededAh) }} />
         <p className="sub">{res.advice ? fill(t.resultSub, { daily: fmt(res.dailyWh), days }) : t.tooBigSub}</p>
+        {heatingLeads && <p className="notice">{t.electricNotice}</p>}
       </div>
 
       {res.advice && !res.careful && (
@@ -394,6 +400,14 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
         <div className="panel">
           <span className="optlabel">{t.whatIfTitle}</span>
           <p className="hint">{t.whatIfSub}</p>
+          {inp.heating === 'electric' && (
+            <label className="switch">
+              <span>{t.electricOffgrid}</span>
+              <input type="checkbox" checked={electricOn}
+                onChange={e => { if (!e.target.checked) setLastNeed(inp.heatNeed); set({ heatNeed: e.target.checked ? lastNeed : 'none' }) }} />
+              <i aria-hidden="true" />
+            </label>
+          )}
           {heavy.map(a => (
             <label key={a.id} className="switch">
               <span>{t.appliances[a.id]}</span>
