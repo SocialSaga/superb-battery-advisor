@@ -3,6 +3,9 @@ import type { ReactElement } from 'react'
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
 const paths: Record<string, ReactElement> = {
+  kettle: (<g {...P}><path d="M13 40h22l-2-22H15z" /><path d="M15 18h18M20 18v-4h8v4M33 22h4a4 4 0 0 1 0 8h-3" /></g>),
+  microwave: (<g {...P}><rect x="5" y="11" width="38" height="26" rx="2" /><rect x="9" y="15" width="22" height="18" rx="1" /><path d="M37 17v.5M37 22v.5M35 28h4" /></g>),
+  ebike: (<g {...P}><circle cx="11" cy="32" r="7" /><circle cx="37" cy="32" r="7" /><path d="M11 32l8-13h12l6 13M19 19l7 13h-15M29 13h5M26 32l5-13" /></g>),
   s_none: (<g {...P}><path d="M13 13h26l-4 23H9z M11 24.5h26 M26 13l-4 23" /><path d="M6 42L42 6" /></g>),
   s_small: (<g {...P}><path d="M13 13h26l-4 23H9z M11 24.5h26 M26 13l-4 23" /></g>),
   s_medium: (<g {...P}><path d="M6 12h17l-3 24H3z M4.5 24h17 M28 12h17l-3 24H25z M26.5 24h17" /></g>),

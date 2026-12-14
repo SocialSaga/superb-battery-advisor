@@ -50,7 +50,7 @@ export const VEHICLES: Record<Vehicle, { fridgeWh: BySeason; lightsW: number; st
 
 export type ApplianceId =
   | 'lights' | 'pump' | 'phones' | 'laptop' | 'tv' | 'fan' | 'starlink'
-  | 'coffee' | 'airfryer' | 'induction' | 'hairdryer' | 'airco'
+  | 'coffee' | 'kettle' | 'microwave' | 'airfryer' | 'induction' | 'hairdryer' | 'ebike' | 'airco'
 
 export interface Appliance {
   id: ApplianceId
@@ -71,9 +71,12 @@ export const APPLIANCES: Appliance[] = [
   { id: 'fan', group: 'daily', watts: 20, hours: [6, 3, 2], ac: false, defaultOn: false },
   { id: 'starlink', group: 'daily', watts: 30, hours: [6, 6, 6], ac: false, defaultOn: false },
   { id: 'coffee', group: 'heavy', watts: 1260, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1260, defaultOn: false },
+  { id: 'kettle', group: 'heavy', watts: 1500, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1500, defaultOn: false },
+  { id: 'microwave', group: 'heavy', watts: 1200, hours: [0.15, 0.15, 0.15], ac: true, peakW: 1200, defaultOn: false },
   { id: 'airfryer', group: 'heavy', watts: 1400, hours: [0.33, 0.33, 0.33], ac: true, peakW: 1400, defaultOn: false },
   { id: 'induction', group: 'heavy', watts: 900, hours: [0.5, 0.5, 0.5], ac: true, peakW: 2000, defaultOn: false },
   { id: 'hairdryer', group: 'heavy', watts: 1000, hours: [0.1, 0.1, 0.1], ac: true, peakW: 1000, defaultOn: false },
+  { id: 'ebike', group: 'heavy', watts: 150, hours: [1.5, 1.5, 1.5], ac: true, peakW: 150, defaultOn: false },
   { id: 'airco', group: 'heavy', watts: 1000, hours: [3, 3, 3], ac: true, peakW: 1000, defaultOn: false },
 ]
 
