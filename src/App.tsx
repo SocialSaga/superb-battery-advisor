@@ -247,21 +247,52 @@ function Adjust({ watts, hours, heavy, custom, onChange, onReset, onDone }: {
 
 const optName = (o: Option) => (o.count > 1 ? `${o.count}x ` : '') + o.battery.name
 
-function Product({ o, label, sub, primary }: { o: Option; label?: string; sub?: string; primary?: boolean }) {
+function Product({ o, need, label }: { o: Option; need: number; label: string }) {
   const b = o.battery
-  const family = b.name.split(' ')[0] as 'Epsilon' | 'Sigma'
-  const cap = (o.count > 1 ? `${o.count}x ` : '') + (b.id === 'sduo' ? '460 Ah Duo' : `${b.ah} Ah`)
+  const total = b.ah * o.count
+  const spare = fill(t.worryFreeNote, { ah: fmt(Math.max(0, total - need)) })
   return (
-    <div className={'product' + (primary ? ' primary' : '')}>
+    <div className="product primary">
       <div className="pimg"><img src={b.image} alt={optName(o)} /></div>
       <div className="pbody">
-        {label && <span className="plabel">{label}</span>}
-        <strong className="pname">{family}</strong>
-        <span className="ptag">{t.taglines[family]}</span>
-        <div className="chips"><span className="chip">{cap}</span><span className="chip">{fmt(b.wh * o.count)} Wh</span></div>
-        {sub && <p className="psub">{sub}</p>}
-        <a className={'btn ' + (primary ? 'primary' : 'ghost')} href={b.url} target="_blank" rel="noopener">{t.viewProduct}</a>
+        <span className="plabel">{label}</span>
+        <strong className="pname">{optLabel(o)}</strong>
+        <span className="ptag">{o.count > 1 ? fill(t.inTotal, { ah: fmt(total) }) + ', ' + spare : spare}</span>
+        <a className="btn primary" href={b.url} target="_blank" rel="noopener">{t.viewProduct}</a>
       </div>
+    </div>
+  )
+}
+
+const optAh = (o: Option) => o.battery.ah * o.count
+const optLabel = (o: Option) => {
+  const b = o.battery
+  const fam = b.name.split(' ')[0]
+  return (o.count > 1 ? `${o.count}x ` : '') + (b.id === 'sduo' ? `${fam} Duo 460 Ah` : `${fam} ${b.ah} Ah`)
+}
+
+// One of the two close-call options: what it gives you, measured against what you need
+function Option({ o, need, max, label, note, sub, primary }: {
+  o: Option; need: number; max: number; label: string; note: string; sub: string; primary?: boolean
+}) {
+  const ah = optAh(o)
+  const scale = Math.max(max, need) * 1.04
+  return (
+    <div className={'opt' + (primary ? ' primary' : '')}>
+      <div className="opthead">
+        <div className="optimg"><img src={o.battery.image} alt={optName(o)} /></div>
+        <div>
+          <span className="plabel">{label}</span>
+          <strong className="optname">{optLabel(o)}</strong>
+        </div>
+      </div>
+      <div className="optfig"><strong>{fmt(ah)} Ah</strong><span>{note}</span></div>
+      <div className="meter" aria-hidden="true">
+        <div className="mfill" style={{ width: `${Math.min(ah / scale, 1) * 100}%` }} />
+        <div className={'mneed' + (need / scale > .8 ? ' r' : need / scale < .2 ? ' l' : '')} style={{ left: `${need / scale * 100}%` }}><span>{fill(t.needMark, { ah: fmt(need) })}</span></div>
+      </div>
+      <p className="psub">{sub}</p>
+      <a className={'btn ' + (primary ? 'primary' : 'ghost')} href={o.battery.url} target="_blank" rel="noopener">{t.viewProduct}</a>
     </div>
   )
 }
@@ -296,15 +327,16 @@ function ResultView({ res, inp, set }: { res: ReturnType<typeof calculate>; inp:
           <p className="sub">{res.advice ? fill(t.resultSub, { daily: fmt(res.dailyWh), days }) : t.tooBigSub}</p>
         </div>
         {res.advice && !res.careful && (
-          <Product o={res.advice} label={t.ourAdvice} primary />
+          <Product o={res.advice} need={res.neededAh} label={t.ourAdvice} />
         )}
       </div>
 
       {res.advice && res.careful && (
         <div className="choice">
-          <Product o={res.careful.option} label={t.careful}
-            sub={fill(t.carefulSub, { pct: Math.round(res.careful.coverage * 100) })} />
-          <Product o={res.advice} label={t.worryFree} sub={t.worryFreeSub} primary />
+          <Option o={res.careful.option} need={res.neededAh} max={optAh(res.advice)} label={t.careful}
+            note={fill(t.carefulNote, { pct: Math.round(optAh(res.careful.option) / res.neededAh * 100) })} sub={t.carefulSub} />
+          <Option o={res.advice} need={res.neededAh} max={optAh(res.advice)} label={t.worryFree}
+            note={fill(t.worryFreeNote, { ah: fmt(optAh(res.advice) - res.neededAh) })} sub={t.worryFreeSub} primary />
         </div>
       )}
 
