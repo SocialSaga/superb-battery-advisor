@@ -85,13 +85,14 @@ export const APPLIANCES: Appliance[] = [
   { id: 'airco', group: 'heavy', watts: 1000, hours: [3, 3, 3], ac: true, peakW: 1000, defaultOn: false },
 ]
 
-export type Heating = 'gas' | 'diesel' | 'heatpump' | 'electric' | 'none'
+export type Heating = 'gas' | 'diesel' | 'electric' | 'none'
 export const HEATING: Record<Heating, { watts: number; ac?: boolean; peakW?: number }> = {
   gas: { watts: 14 }, // fan and electronics
   diesel: { watts: 25 }, // fan, fuel pump and electronics
-  heatpump: { watts: 500, ac: true, peakW: 1000 }, // air con heating: compressor cycles, average while heating
   // Electric heating is usually not used off-grid; on the battery it would empty it within hours
-  electric: { watts: 0 }, // loose electric heater or boiler element
+  // Heat pump, air con or electric heater via the inverter. A heat pump cycles, so 500 W on
+  // average while heating. Most only heat electrically on campsite power: then 'hardly ever'.
+  electric: { watts: 500, ac: true, peakW: 1000 },
   none: { watts: 0 },
 }
 // How often the heating is on: hours a day the heater fan runs on the battery.

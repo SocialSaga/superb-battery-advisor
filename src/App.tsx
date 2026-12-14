@@ -29,7 +29,7 @@ function H2({ text }: { text: string }) {
 }
 
 // Heaters that draw from the battery get the follow-up question how often they run
-const usesBattery = (h: Heating) => h === 'gas' || h === 'diesel' || h === 'heatpump'
+const usesBattery = (h: Heating) => h !== 'none'
 
 // Option list with an icon and one line on what it means for the battery
 function Rows<T extends string>({ value, options, onChange, prefix, cols = 4, onDouble }: {
@@ -203,8 +203,8 @@ export default function App() {
         {step === 3 && (
           <section className="step">
             <Title text={t.heatTitle} />
-            <Rows<Heating> value={inp.heating} prefix="h_" cols={5} options={t.heatings}
-              onChange={v => set(usesBattery(v) ? { heating: v } : { heating: v, heatNeed: 'few' })}
+            <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings}
+              onChange={v => set(v === 'electric' && inp.heating !== 'electric' ? { heating: v, heatNeed: 'none' } : { heating: v })}
               onDouble={usesBattery(inp.heating) ? undefined : () => go(4)} />
             {usesBattery(inp.heating) && <>
               <h3 className="q">{t.heatNeed}</h3>

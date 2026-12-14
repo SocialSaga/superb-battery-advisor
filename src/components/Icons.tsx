@@ -3,7 +3,6 @@ import type { ReactElement } from 'react'
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
 const paths: Record<string, ReactElement> = {
-  h_heatpump: (<g {...P}><rect x="6" y="12" width="36" height="12" rx="2" /><path d="M10 20h28" /><path d="M17 30c-2 2-2 4 0 6s2 4 0 6M24 30c-2 2-2 4 0 6s2 4 0 6M31 30c-2 2-2 4 0 6s2 4 0 6" /></g>),
   freezer: (<g {...P}><rect x="10" y="8" width="28" height="32" rx="2" /><path d="M10 16h28M24 21v14M18 24l12 8M30 24l-12 8" /></g>),
   router: (<g {...P}><rect x="8" y="28" width="32" height="10" rx="2" /><path d="M14 33h.5M19 33h.5M16 28l-4-14M32 28l4-14" /><path d="M20 18a6 6 0 0 1 8 0M17 14a10 10 0 0 1 14 0" /></g>),
   inverter: (<g {...P}><rect x="8" y="10" width="32" height="28" rx="2" /><path d="M14 20h8M18 16v8M26 30c2-4 4-4 6 0s4 4 6 0" /><path d="M8 24h32" /></g>),
