@@ -153,10 +153,12 @@ export default function App() {
             <h3 className="q first">{t.fridge}</h3>
             <Rows<Fridge> value={inp.fridge} prefix="f_" options={t.fridges} onChange={v => set({ fridge: v })} />
             <h3 className="q">{t.heating}</h3>
-            <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set({ heating: v })} />
-            <h3 className="q">{t.heatNeed}</h3>
-            <Segmented<HeatNeed> label={t.heatNeed} value={inp.heatNeed}
-              options={Object.entries(t.heatNeeds) as [HeatNeed, string][]} onChange={v => set({ heatNeed: v })} onDouble={() => go(3)} />
+            <Rows<Heating> value={inp.heating} prefix="h_" options={t.heatings} onChange={v => set(v === 'gas' || v === 'diesel' ? { heating: v } : { heating: v, heatNeed: 'few' })} />
+            {(inp.heating === 'gas' || inp.heating === 'diesel') && <>
+              <h3 className="q">{t.heatNeed}</h3>
+              <Segmented<HeatNeed> label={t.heatNeed} value={inp.heatNeed}
+                options={Object.entries(t.heatNeeds) as [HeatNeed, string][]} onChange={v => set({ heatNeed: v })} onDouble={() => go(3)} />
+            </>}
           </section>
         )}
 
