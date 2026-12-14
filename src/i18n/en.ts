@@ -2,7 +2,7 @@
 // In titles, the part between * * is shown in orange.
 export const en = {
   appName: 'Battery advisor',
-  steps: ['Vehicle', 'Off-grid', 'Fridge, heating', 'Every day', 'Extras', 'Charging', 'Advice'],
+  steps: ['Vehicle', 'Travel', 'Fridge, heating', 'Every day', 'Extras', 'Charging', 'Advice'],
   back: 'Back',
   next: 'Next',
   showAdvice: 'Show my advice',
@@ -16,12 +16,12 @@ export const en = {
     large: ['Large motorhome', '8 m and up, integrated or liner'],
   },
 
-  travelTitle: 'How long are you *off-grid*?',
-  travelSub: 'Days in a row without power from a campsite. Your battery has to manage on its own.',
+  travelTitle: 'How do you *travel*?',
+  travelSub: 'Count the longest stretch you stand off-grid in a row, without power from a campsite. That is how long your battery has to manage on its own.',
   styles: {
-    campsite: ['1 day at most', 'Mostly at campsites with power'],
-    mix: ['About 2 days', 'Now and then a few nights free standing'],
-    offgrid: ['3 days or more', 'Mostly free standing'],
+    campsite: ['Mostly at campsites', 'Off-grid 1 day in a row at most'],
+    mix: ['A mix', 'Off-grid up to 2 days in a row'],
+    offgrid: ['Mostly free standing', 'Off-grid 3 days in a row or more'],
   },
 
   alwaysTitle: 'Fridge and *heating*',
